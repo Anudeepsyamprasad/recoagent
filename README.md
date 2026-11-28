@@ -4,8 +4,8 @@ An AI reconciliation agent for an Indian D2C merchant on Razorpay. Plain code cl
 majority of orders. A Claude tool-calling agent investigates only the exceptions. A policy layer
 decides what may happen next, and **nothing that moves money happens without a named human.**
 
-> Synthetic data, test mode only. The executor never calls a refund or payout API: approved
-> actions are written to a local ledger.
+> Synthetic data plus one real public dataset (Olist), test mode only. The executor never calls
+> a refund or payout API: approved actions are written to a local ledger.
 
 - **Live demo:** (https://asp-recoagent.streamlit.app/)
 - **Real-data demo (Olist, this branch):** https://asp-recoagent-realdata.streamlit.app/
@@ -117,8 +117,8 @@ against a written rubric:
 | Human review of 20 findings | **19 right, 0 wrong, 1 unsure** |
 | Money actions applied automatically | **0** (17 wait for approval) |
 
-The one "unsure" (EXC-0020) is a reasoning slip the design absorbed: the agent misread a lookup
-but asked for a human instead of acting. One case ran out of its 6-step budget and was handed to
+The one "unsure" (EXC-0020) is a reasoning slip the design absorbed: the agent appears to have
+misread a lookup, but it asked for a human instead of acting. One case ran out of its 6-step budget and was handed to
 a human automatically. Full report: [`reports/real_data.md`](reports/real_data.md).
 
 ```bash

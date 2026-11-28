@@ -17,3 +17,6 @@ Format: time (IST) | decision | why | what changed.
 - 2026-11-28 | Skip refund and settlement checks when the data has none | Olist has neither; flagging every order as "settlement missing" would be false | ingest.py, matcher.py, tools.py
 - 2026-11-28 | Currency line only for non-rupee cases | Keeps every existing recording valid, so CI stays green | agent.py, schemas.py
 - 2026-11-28 | Human review instead of an answer key | Real data has no ground truth; a rubric and honest counts instead | review.py, docs/REAL_DATA.md
+- 2026-11-28 | Real-data run on claude-haiku-5-5 | Same model choice as the synthetic cost comparison; cheap enough to rerun | 50 exceptions, 134 calls, $0.09, recordings committed
+- 2026-11-28 | Human review of 20 findings | Spread across all four problem types, judged against docs/REAL_DATA.md | 19 right, 0 wrong, 1 unsure; reports/real_data.md
+- 2026-11-28 | "Real data" option in the demo, second app from this branch | Show real results without changing the submitted demo on main | app/streamlit_app.py, asp-recoagent-realdata.streamlit.app
