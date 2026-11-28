@@ -50,8 +50,8 @@ Refunds and bank settlements were not checked: Olist has no such data.
 
 ## Human review (no answer key exists for real data)
 
-- Reviewed: 19 of 50 findings, against the rubric in docs/REAL_DATA.md
-- Right: 18   Wrong: 0   Unsure: 1
+- Reviewed: 20 of 50 findings, against the rubric in docs/REAL_DATA.md
+- Right: 19   Wrong: 0   Unsure: 1
 
 Right in 95% of reviewed findings. With this few reviews, one finding moves the rate by several points; read the counts, not just the percentage.
 
