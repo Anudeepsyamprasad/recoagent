@@ -8,6 +8,7 @@ decides what may happen next, and **nothing that moves money happens without a n
 > actions are written to a local ledger.
 
 - **Live demo:** (https://asp-recoagent.streamlit.app/)
+- **Real-data demo (Olist, this branch):** https://asp-recoagent-realdata.streamlit.app/
 - **Demo video:** (https://youtu.be/4cxHWaAXdqk)
 
 ## The problem
