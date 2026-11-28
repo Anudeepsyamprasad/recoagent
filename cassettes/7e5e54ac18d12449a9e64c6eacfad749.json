@@ -1,0 +1,42 @@
+{
+ "key": "7e5e54ac18d12449a9e64c6eacfad749",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:43+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSlwcKEAgUGAI4AUIIdGhpbmtpbmcSDFY8/Ei2lGWRjuz2cRoME75xM0ogJc7qhTfuIjBbI+qRNFwdJx5jrqhyf16HV8XsvqmjSYaoOSAGuyDwj5Uc4xFp2Qse4birXr3/qYMqtAYfhLdPh/NvatAxjUQFH6DmQ+CMomLLE88iv7d6wpF+k1X8reVoKa+MtNeX+MdBmMcCFUaS4SDW9p5V39shnZadvp7lRtf07XO2DQJVYhXoaTbMW1wRw3s5Gg0qSXL/lvClk5wR9wsfzqYalWmkyp63LZrCLVT3SuVhUhiSqUZhS1mlk07Ld1w/ZhwiRA+fAAzcNZo8UxeEkirtMTcdt+VdnbVeoQLmYTbcvyz+bEpnqZXgZ4ZKKRbvxScSEeeMhT9nVMpcPCAZ5UuGa605gLZt0N4uVU79fW+xvfv6SLjCkdpwthmWJ7Op3W+f8v4Fasxp6QxIk6dMJwEkmz1GEMff4St9Qr0W6Upn5KSlQd5b/ywOfxg2mgOF06izWUaIEt0MYksHlyxFU0lg09qc8MFlxPF14k215s9FTBXfgSXD7yaw1WYbzMnirB4Z/Yputq8mJ/V0P0EMiTF/ip/7uLTXNeWMCPR/s+PlYxcBhw6/bHevIPh8aF69buRRU/OeXS/AZGkA7ZeLVTUl94zy56I/Lg4aD6mSHPjc6nUPTnFxLniyVeaoE2d+RERe5nZyEGi0rtR2y1L/kZ9zAlOhUUNr9STtEfsI2zJaU6Lu6oZ/lrMd4l5ukkMCEVNqnFZF+zv+xV1OVdntq6Nl3fZm+ZCDviBJWPtdtK+bfgZ5pn0pzf/ep7rJExm5ghYagNhs1ZrM85cxuBg6NgT+Mpdaex1y3keK8ycg8RaWHlHlH+tsY0ignf5MJKBrCnsPRxRTBXQFlBPKSiXF87HPfO6neWaWELMiSWkoB6RUDLZFrIPIHwDiTa2vFHWOkifciu6sRyJbdEgBrLwWvyxYXPYa7bFOVqyUZ17K6EvdiVBfVVG5g2hh12htS/leVdebqNOTOBx3SRn38vX05oMF85q0+3CuXiGRcdB5wGurYKlyruwVWYwC24ZrMKZpF8mC0yFG8I4ajzb0nTM23dsDuFLJBh32cSKBu5kFo0j/FVbMHethgiltOwmT2l+xdF4R+I67RLuYOPC0/Oxqr43xngw71kCW8D6S3nvRJsVB9OfAlbT+GJ8mJqJmdm/NT3gOWVx3fQ3k6hyPGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01Qz6YW7p3bK2UxFD8ff8tYy",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-3B773756D8"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_012yf6a3suF6VrnMeP4tUemY",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_afe83195da18ac"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3446,
+   "output_tokens": 242
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

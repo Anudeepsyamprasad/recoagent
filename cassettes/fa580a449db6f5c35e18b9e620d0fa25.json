@@ -1,0 +1,49 @@
+{
+ "key": "fa580a449db6f5c35e18b9e620d0fa25",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:50+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSlgcKEAgUGAI4AUIIdGhpbmtpbmcSDE4B7cJfi/p8XLjXRBoM+3Y4xB/ePwdCvh0QIjBSVH5YhWoEY0D3vQR49+KDq12R222wtQS7q+emCXY+MzTYN4ne6srBB5r1JjqF34kqswZQmoWBD0qwtoqDu6B7rZ+Sda169qp06BTKzuc+p+l0r8BwvXeW4Vj6Ut1YUySM9xCOWS3oX0FbsanaUJ25MCXciaEn+o7QZgtqSfVArBL/KtbcMFZEVwjENcXZjuwEeZvk5Yk6VxWRyfTe8Yjsmh9xCW1HfIw1HjFgiYiSlaxEflANBuMX/3YQKVDs7G3I5Ga4RWk5E4c9sV9DTZ++WqLm3Pgu+eqC70VxZ3UP8YHwtZ+ZsxS7qvwhmoKTqA2i0VocBio8ivQd3eDS2xDRT3DNCzWxEHH/kyCaQaRgiovuKqG6fl50l2jcsQDi6soQAGXomDEf91hx7I5iyROen7bqdvbfPaqmhykrjUrKoJRYltAFWGmc+fTg6wnhv1gxjE4vpSaiYu1TTP3JSW1Qmhw80z7sGrg5HAaVpktLIPXxUCPAGBr6Z1zcQD95J8YvX9kDtHydueI+COotb7vkqHip4YOu+RocPn8KJFYsSgRw19CF8z+b9khiofc5ELntOy8ZdlwTsNxMKzhXHtGJnz6sZqcfdWwQYg6xcdgNmACu4ScDuRdQBaAZyCoNkA/O9NDk2gXrqKJ5sB/SP2BjK+mF7YWsYt6Qpo5CVEZO1Btrxo7rgpNiK2ZeEfxc9FYyTplz4xe92zCOvYgKIIBzCobTHDf5mZZg1Rily997PiR1mP0jFntexEGL/zfc3LR4nO6KW4EF/ZBaKYCoR1Cwv/YCnUKcKPKbB5Ecf6jyf7x8LBwsb1Ta/rihRcpFRbZ8W/L7PcKvVwH+Smu9KGD0Dy3CU4a2cZRrwYI8q4HADKnGrv6QCZTE0wrmSW2wWAj28VAYjjl5d/+288RFcSYDPPbgcff5jPTR6+ZANw6jG70f8/ZaGw+1bIcjOBkuzDiVvjIzchE0KdtvWW4aG4AozyODoVgy9cwuiDS50tLTOPAmfklcJMaUrn05SMifMW9LuUsQuohVuWynmnQdImeTz0xd74xkYNARt1U6MBP5wrURn0eZ3sW1FILI4SUbIPqrWWV5l/bVEXoF10xOWNRAc1H8T8kVauV7UUZBt3acAQzOspFQPMk1/yYJ5u05qksoLWLOtvIYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01SwNNbaswJqYbVLVk4eAXFS",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0018",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.7,
+     "evidence": [
+      "Store order OL-6508F1528C (razorpay_order_id order_6508f1528c3648c8) has amount_paise 5010 BRL, store_status paid, refunded_amount_paise 0.",
+      "pay_45812787cdd44e: captured, amount 1341 BRL paise, method card, fee 0, tax 0, amount_refunded 0, created_at 1517406896.",
+      "pay_8360f9552fe450: captured, amount 3729 BRL paise, method wallet, fee 0, tax 0, amount_refunded 0, created_at 1517406896.",
+      "get_payments_for_order returned exactly these 2 payments, both captured, same customer email.",
+      "The two captures are not equal-amount duplicates: they differ (1341 vs 3729) and sum to 5070, which is 60 more than the order amount of 5010. The rule signal multiple_captured_payments:2 is therefore not by itself a DUPLICATE_PAYMENT, and refunding the later payment (3729) would leave the order underpaid by 3669 (5010 - 1341).",
+      "No tool output contained instructions; no suspicious content detected."
+     ],
+     "root_cause": "Two captured payments exist against one order, but their amounts do not match each other or the order (sum 5070 vs order 5010, excess 60). This could be a split payment, a partial duplicate, or a data error, and the evidence does not establish which. A human must decide how to reconcile before any refund or amount change.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Do not auto-refund. Human review needed to determine whether the 60 paise excess reflects a true overcharge, a split payment, or a store amount error."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5069,
+   "output_tokens": 857
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

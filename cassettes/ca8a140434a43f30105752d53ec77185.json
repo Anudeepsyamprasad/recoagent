@@ -1,0 +1,47 @@
+{
+ "key": "ca8a140434a43f30105752d53ec77185",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:18+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01RjyKtq3RTExaCTszdVeqYh",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0005",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.4,
+     "evidence": [
+      "Store order OL-21CA56B276 (razorpay_order_id order_21ca56b276a6b8d0): amount_paise/minor units 6400, currency BRL, store_status paid, refunded_amount 0.",
+      "pay_9a597973d76665: captured, card, amount 4480 BRL minor units, fee 0, tax 0, refunded 0, created_at 1513178367.",
+      "pay_f13793ac6ccf16: captured, wallet, amount 2166, fee 0, tax 0, refunded 0, created_at 1513178367 (same second as the first payment).",
+      "Two captured payments total 6646, which matches neither the order amount 6400 (difference 246) nor either payment alone. The amounts are not equal, so this is not a plain duplicate charge of the same amount.",
+      "Both payments share the order and customer email, and have identical creation timestamps, so 'later' payment cannot be determined from the data. Could be a split payment, an overcharge, or a duplicate; the evidence does not settle which.",
+      "Currency is BRL while the reconciliation context is otherwise paise/INR; flagging for a human to confirm the currency and the expected settlement."
+     ],
+     "root_cause": "Two captured payments on one order whose total (6646) does not match the order amount (6400) and whose amounts differ from each other. Automatic DUPLICATE_PAYMENT refund cannot be safely chosen without knowing whether this is a split payment, an overpayment, or a true duplicate.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund either payment automatically. Human to review the order's payment intent and decide whether one payment should be refunded (pay_f13793ac6ccf16 at 2166 is the later-listed candidate only if this is a duplicate; the 246 excess over order amount is the only derived difference)."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4328,
+   "output_tokens": 1299
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

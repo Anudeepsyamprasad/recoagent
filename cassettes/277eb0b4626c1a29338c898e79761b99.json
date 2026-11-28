@@ -1,0 +1,48 @@
+{
+ "key": "277eb0b4626c1a29338c898e79761b99",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:42+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS2AcKEAgUGAI4AUIIdGhpbmtpbmcSDHN8rXqm/8I9s+VJDxoMMTqPyeupNpXf1g+cIjAzATYwYrOQyy36x7m/a1OsFxjvTVf3otJA3UEkHRIC0qBFxtA4+YOn5P1Lidqa7H4q9QaOMwIQqePTyHgZn4sde3+KyEth/B60FuhA3KnMPTLWbNclYOJKhkZ6Lo/r+r6ZwDdfz54D+jEiq7Pt7rthVBI+rOV3s/HhNiM201dfxYtVXfV4YTTGkqjCKGkdjOYKgnR7RRTrlqZ1ZL2k42+buSG7n0g1qpPF6pzc6/2oRWnpFq28hXJ3a+4CT+bOgIHSz6jU33JYUHuzvgV7fyPrr5hDSaLp4kdXtIKea4KkR+dOD4yaTd/leDBtgy+rk/tqEORQhWDxehWUsRP5Flp/+9OwP9X399eTcNMxa6dsSRvGcjFAmo20uj27gfAR9wKZx1HLLSbD3oclsqQqrcxbRVVVl4MDbQgyM36TfrfPRr4V/S+yRPLbMU/pb0xjn2PQEXRGfFXFvoVOjrZofPOlvbJfxK0/2yCdEn/BxLTdAVK02rHLdRqX3df469fxtF+NMc57P0w6yFyPBgiKPWIjM5jMIn6Xob/+WuhQNere3DbKgeMvpn9CVh+L3qRIHLKi4+pOE9m9ITR3hj1mDGG6BQbeKBEUGSJipTj9bYJGORY+X3l12X86Cl+m1RnMnA5OuPp45eVIgAlA/oQaatmddP2hhifq0amvM5RxmDKvY8eka0KDdxuBCV0DiB66U5iWqwKUmlJK1SibnSQ2dyRG9kmSRlNs3LESqwwxAPSu8UPyCnVIMJGEvHXYXvctOHmCogEzonp2W63IkGka1w9/uYe0Webc2DczctwlyVEBXpUTOUBOGuqHjv5qJSZt/+uEHWQgJKnG2kwtkPgeLi12tmo86nfUtLX1KYe9BQbu/6dG28f1SMc/56erdG/bDQ2uEtaBD8cnAjnzkzVtT3vt+0nIGFTg/CrCDa9pu6CX4vV9yd8QC4NxXy9HCAKoQKu8OQtZt91zqelwNu7GTu14YbSw2cTj3M9NrYrEhpDCKZy1yD4YspKTgXB+HxMIHi0I3j+vDcDes9g2dL3UyO4HOcM1g7uPgVbwmGzwIpCzazhypyuKbttUIURb5oulry1kpOSYx+6lX0u7ONhx28WokqtgAQUGDR5AOXVB+E5SgdldxL7CegPyFs0dvdlHhkgYKDLdcFedZo70eswP+FZRliERRj0fQIBBYRVpT25qVqCzGd7n7b/UG6bjwtMxsd7asuk5NAvUpIXMzb/0pvBgesOkXp2RtXgYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01C7FVgdzWH9GgULbJZw8Bcf",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0050",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.7,
+     "evidence": [
+      "Store order OL-FBF352B18A (razorpay_order_id order_fbf352b18a26c6a8): amount_paise=15154, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "pay_4672e9de65ea28: captured, card, amount=6912 BRL minor units, amount_refunded=0, created_at=1517172742.",
+      "pay_7ff2309a989504: captured, wallet, amount=9168 BRL minor units, amount_refunded=0, created_at=1517172742.",
+      "get_payments_for_order returns exactly these 2 payments, both captured, same email, same created_at timestamp.",
+      "The two captured payments sum to 16080, which is 926 more than the order amount of 15154. Neither payment alone equals the order amount.",
+      "Not a 100x unit slip: 15154 is not 1/100 of either payment. The timestamps are identical, so there is no basis to pick a 'later' payment for refund.",
+      "Cannot tell whether this is a split/partial payment, a double charge, or an order amount error. Refunding either payment could be wrong, so a human should decide."
+     ],
+     "root_cause": "Two captured payments (card 6912 and wallet 9168, total 16080) exist against an order of 15154. The payments do not match the order amount individually or in total, and they share a creation timestamp, so the case is ambiguous between duplicate charge, split payment, and order amount error.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Human review needed. Confirm with the customer or payment records whether the card and wallet payments were intended as a split, or whether one is a duplicate charge. Check the 926 paise overpayment against the order amount before any refund."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5101,
+   "output_tokens": 875
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

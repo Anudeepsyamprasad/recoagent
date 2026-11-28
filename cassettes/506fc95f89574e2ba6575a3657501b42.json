@@ -1,0 +1,43 @@
+{
+ "key": "506fc95f89574e2ba6575a3657501b42",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:33+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_011snm4zcoH4fdvSqGiwio1F",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0033",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.8,
+     "evidence": [
+      "Store order OL-BCDAD86F44 (razorpay_order_id order_bcdad86f44c780bf) has store_status=cancelled, amount_paise=14248, currency=BRL, refunded_amount_paise=0.",
+      "Razorpay payment pay_22ec65e365a608 is status=captured, amount=14248, currency=BRL, amount_refunded=0, method=card, email matches the store order.",
+      "get_payments_for_order returns exactly one payment (pay_22ec65e365a608), so there is no duplicate capture.",
+      "Amounts match exactly, so this is not an amount mismatch or unit error. No refund exists in Razorpay or the store, so this is not an unrecorded refund.",
+      "The customer was charged and captured for an order the store marks cancelled, with no refund recorded. Whether to refund the customer or reinstate the order is a business decision outside the listed categories."
+     ],
+     "root_cause": "A payment was captured for an order that the store later marked cancelled, and no refund was issued or recorded. The cancellation was likely not accompanied by a refund. None of the defined categories fits this case cleanly.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": "pay_22ec65e365a608",
+      "amount_paise": 14248,
+      "note": "Human review needed: captured Rs 142.48 (BRL 142.48) on a cancelled order with no refund. Decide between refunding the customer via Razorpay or reinstating the order."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4498,
+   "output_tokens": 677
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

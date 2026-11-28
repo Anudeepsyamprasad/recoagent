@@ -1,0 +1,47 @@
+{
+ "key": "54502eff41750204ca924f033c750355",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:57:49+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSiwkKEAgUGAI4AUIIdGhpbmtpbmcSDGAm5j5qgVIAi4ZKPxoM+hQANzI0YG7oDbPpIjAGunm772+TMplwZR1N1GlymyvNfnERrFgBdMGtYyIWcP6XpV6Q65dN/8mr24OuG8AqqAjkZsFSTYF570DtJoUty1CPLCr67jJxsZJpzw6ohpSnZztr/ggyZUWdYaimB9BvZ/CaVC7o6IMmf01DWZD3s3zg50g6U6gjR0rl6XKGROHQ4BVrMfHJM/dhOFtsleFm33jYCj6qYaDEaRvIrcEMYKH3CGUkVrF+lE45dHDM+jgu51yiGFImRdPSV8c7EWKQO59DylSS7erct+yqZFgqySsj0awzJ0+Ie1Tomah2mU0jwrKeGga7vNPVzbrw/BPBB/FrKGHFK04obZDh4oja78w5RI3mSaFzqRko22JTmA/Nk/iTvUEdRFQ2iYHaGOAjJdL5VQDpZSHHnLd3ntkzi1nzMo0YT+M4zUoBO2LBDQ6Ws+1c7tLK+AkLwpVFWJkpqdzGpqB7zBEI2GduNlMfNpz7UFFYZmuoishKMtp8w3OHoECfgo+EmyqspGtmJW/bTZ7bigztgzL9woLNh3PYlyLIO7cKzwCPFDa9HYca1vMKFZxe9EAy5U9SyohClcLCxPDJA+QuRAm09rbXEMcu0ilx3idgsQs8h5E/5SeoDWJbVozHyhwhi3apFU4ejjIImgHRUS70LiM04ZCtpjbLayT/cFZlPUamaCDD6q49Z5o3bsFNCO+sLudrDQgn4liIheljNhaQjIW2F/cRecM8DfCcgwiZUFertuRoRZGboUr6tG5bUi8sn4Wjsm+4PJKtdz/4ObdJyLX1X8O7hYsMsUIIeTPoS8T/rD0EIK+KrIsF9oBF9iXtz0PAGPGfcEe6awlPwViqLcr49hu/t3La/bOIA/Kk2g5QUGiqD78AXw95I6udtXEjMqjY04Ex8WynhS1XwADV4y3M95dalczg2iMh88J0UVI14JQLcMfmHNAD4TxyEFu6kMROLVb9Gb2WFFqWKhUNX3jlsj78yOa2r3fvYiM3frx5SPPAV4B0l6OzBaq3ZAbXLUOSNkneHmixTw8qJ2xpjHntlWVGtwKgwtTmKLV6Nb2e5BYScn0RDpTq9nAggl8sLPmi36o6nZUH0qad2V+7DR/Vg4/wshSERPTvpzSKrCoTBiaOlbkvkrLmZxigEcGcg6uDu1LEeW9TaoUkqoTskuTFTcnJyFan/48C60gpJ14f7zVVIn+vgpb0MtuiPTgLcmKl/W0M/jp9V/am6teChjTesFh4t43CkfKd65RZc8jlW7VfOdwlKp80tLECYrr6MwukAbEGSokGzHFAfRmgmdyj3h1M7+k/ZbAWL42lZbm3CIPFNVeb/xqTqGhA9zVJFPM1XDa/OhR86BDE5qMPf55OB32bRhc0OsMG7ypBKzt7vLS4x2kajIq/vaFtmqEKJlZ9ftQrAfjVxEjzp+o9nyxBQ5cEVnPT2DhM4Si380K+RaRWzksvSeu9Kcdn7wVcbppMUSNyg5VAzwtbE1Ev+0xCKhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01AR3PU7jJoGCymRmpqmiibF",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0001",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-0167262397 (razorpay_order_id order_016726239765c18f) has amount_paise=23513, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Payment pay_2e3928f95c8af0 is captured, amount=26577, currency BRL, fee=0, tax=0, amount_refunded=0, and belongs to order_016726239765c18f; the order exists in the store.",
+      "Difference is 26577 - 23513 = 3064 paise. The ratio is about 1.13, so this is not a 100x unit slip.",
+      "Payment email matches the store order email (620406110109@customer.olist)."
+     ],
+     "root_cause": "The captured amount (26577) differs from the store order amount (23513) by 3064 paise. The cause is not determined by the tools. It could be a price or freight change after order creation, or a recording error in the store.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_2e3928f95c8af0",
+      "amount_paise": 3064,
+      "note": "Confirm with the customer or the order system whether the store amount (23513) or the captured amount (26577) is correct. The difference is 3064 paise."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3998,
+   "output_tokens": 777
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

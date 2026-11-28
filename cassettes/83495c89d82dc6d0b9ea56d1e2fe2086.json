@@ -1,0 +1,49 @@
+{
+ "key": "83495c89d82dc6d0b9ea56d1e2fe2086",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:33+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSjwcKEAgUGAI4AUIIdGhpbmtpbmcSDDLYoaurLPic6SF9lhoM+UyNokTguBc/2/X8IjA9sWrJuEW8h5fYDpW7VUVtzZrJMLSk7cq/zf921OApHqVU76gSULPyeFkoz69m6CMqrAYxvIuCinT3YFyhzytu2qgtMQ6XInqBH8+MYSdhiUgoijCQbQRPYkziGy+EV42DYG09lwRGt/CsrL7+Ip65ShDw6qMB3pe5SxBd4I9ocj4/8dCuaIW26tgbHh9vN+rzNoo+kVr8mlvry9WLsv5LGBSziAoyAQH/5iEGu9yF2ZZmh1F3FOPz9HOBB589MRpaYfN1G/JWkvajDZs9bU5JIUYdRkw7PWI7+yIxlezLeoIpq4WUVR5P3C7zHHK/rPdN2WiIa8rkAR8FsNdooPTWEgcChtNxpjxGmu7gk0Gx6apPkPrrgTfyspgvjzip3oHR3mErD5jA9jj/aZn4/WW8sxmrxQ7xmayCdjqhw0cc7lHcyb1x8fG8x00DhbcZa0jyz6tzhXIdQmoviWTCUerKfIexxj7ErAKbBtaXTM8PNIUVWCbo9SGeZNUsXa6+hdx6FXHH3UBHb+I1C+1UVjFmsYbLDRB9aI6H6Sl0ni7mf7zHDVUSpPvear0OfrpqtBCXCXhSHi2C/fv2u8MveJBnxoF/JUo+eBhwTLILcaF/8J1PgR52yuI4t9C/IsorKo1ixZ9SmCz980dwG8dgJU5CZSxOxyjzQ1eR78krj/qvb067ZOqCM1bNIe4j14bFShge4JJDiJKHbDv0XQBNtNFT7bn0cw2jBv2RPcTia3jwwBP7b20CSCwLE2QbbY3kM83xFP+e58SHpsXaXtvgHXoEpIVFHNbxnQwlaHP9HF40uEIcp0tHGNV7jW7P1XGSd4sqyLY5wa+BYIBQ2DAQH5iYk92ao+32kxsFeabA/V8wnm4H5ezVNe/XKk1DiPdLy4j/FaLtjXXgDTlgeuyKdHStlIiu6jrxzMsmPPgbOkwDVsGOgPkTyt0p73JDKqT/ONzLDOxI32h6hN+vXcOJ/QPC83U1Rmk+NhWneIiCnYlk9u2TS5alRqZKlB7SHpLwh2sH8W9P/LDT3YHv38e/q9xTilXmiCwKfd1csUK9jDrploZy0CXtctaROrY36AvngaVZlJ0saOXDHDqNLnJOhDWxjd5iRDFkCsQIXXjCDvV573fo2NbN1od2uuRyswZkTBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01T2ujYrvxvuwNAPvmy1Npkg",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0016",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.8,
+     "evidence": [
+      "Store order OL-5E30DCB2E1 (razorpay_order_id order_5e30dcb2e114da32) has store_status=cancelled, amount_paise=32739, currency=BRL, refunded_amount_paise=0.",
+      "Razorpay payment pay_6b443de22f41d9 is status=captured, captured=true, amount=32739, currency=BRL, amount_refunded=0, fee=0, tax=0, method=card.",
+      "get_payments_for_order returns exactly one payment for this order (pay_6b443de22f41d9), so there is no duplicate capture.",
+      "Amounts match exactly (32739 vs 32739) and the order exists in the store, so this is not an amount mismatch, orphan, or unrecorded refund.",
+      "Net effect: the customer's money is captured on an order the store considers cancelled, with no refund recorded on either side. Resolving this (refund the payment or reinstate the order) is a business decision."
+     ],
+     "root_cause": "A payment was captured for an order that was subsequently cancelled in the store, and no refund was issued or recorded. None of the defined categories fits this pattern cleanly, so a human must decide whether to refund the customer or reinstate the order.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": "pay_6b443de22f41d9",
+      "amount_paise": 32739,
+      "note": "Escalate to a human: captured BRL 327.39 (32739 minor units) on a cancelled order with no refund. Decide between refunding pay_6b443de22f41d9 or reinstating the order."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4511,
+   "output_tokens": 841
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

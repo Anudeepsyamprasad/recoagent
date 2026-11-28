@@ -1,0 +1,49 @@
+{
+ "key": "49ed99efe35dadaac6ec2b8eed3e3ec7",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:21+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS9goKEAgUGAI4AUIIdGhpbmtpbmcSDCNr+q/XwMRyc59/fhoMExJ4SICSKtfM03I6IjBMiPE7Q911HHNgu5KfAeipHmRpQbXbHBl5vupKBw+Xh2cuT/U4IsFpNxoIAB3ujlYqkwrC3jgGZTBfAlFptHi+XpEZpMy2aLpzi7JGfj3Ri9OEe3RxijBb3ixQyl085+t9Mh5fIFxGwysLLfxiOOsvjp/TgJvQb9qwmY3rGD1KYgI/IndrL83nBrpzmmopUSY4Soml13pGcP+Mf7rgxfjO+h5YwFlG4mF8J670JJzQ2jVe+ereft0y08g/RFjlo/OgmD37gMb59rUwMEOx0eiKVb3HkLbvsTAOADqeDTQkcRE0+qOvi62RIbo+3onohbYwkFlXLXwSU6MUtNdN7O3GQF5ao3cvMxEjeHrzilu7VFken5ueaXx6xrtzBVgZfO1BH6tR0fNekS9tuIGzqD018Pqz5keGII9BLZDlGbBYqrGLV/IeqCtpkGiQkbrt8kzLIcDjpA+8e8G7c5r+BMNKNRJJFv1hUhE9qzfAfqDhNCgPK7SJhZ1VZ4KrnWvPnGP+pbFQNBdQY73BcapokTsVy+KYfvzT7DqOGtNCjDBATl+OorNk1EBTrsp8QhyoDYd4LFCbv/DGKU9OQ6/5DCMrajt/vM5Y/wTbZjl3JA/Cv1KV5C4AkLVleKN4Pqou8pWUkHTwwhl70Ppf9vlHan2Gu19qnxT8aax4sf9h2T+e1+wxFLtrKKqR/gb7Z2OzM4ytB1+H7w2Md3uEAT7YrnpCmFQhJt5oeSAnEa6PbgIxA3KIpK7aYE8DBGuujQW3psIv0oq06sq1mca4UjjwKnGHSgiTUyUZc5w2yGwofoYUvWxYxBL6wY3kvjhFt3CXu1MLKNsbOZv6gkPywLlFBAlnDv+mrFHmAAWaB+325mwtb2HtR4RJRcDqafnJob0lhHAgVNfkYiPyXxR0CubPvRWPt+qC+BJhG44MSfuMERf61SefF8VNI1qqF+tnOOEFXvSAXw87NBCRmI+43FPsLfcFFbF0FyGlXAgmQmqi3AZvEzHJrEMGz3l54ckP64NtX7PZe71tX6ObDYfyT1Tb6ZRSaQcrMzt73dqbyTc8zIM2v2CAz2KYQmu0WYNcVziC1pUslxyDvTP9Aw6slmJ0AYpA68sAC9J5VjXTZZHSCk+LUi4zl/keRtmns+zO+nHJkM+bzQh+LIOcw6tBok9lSveZt7JvgjdeiVHBcfZ1LxGhw92hHBurdQ38aFpRjmws1pLqkuK6D8pZOJnhIozyb6czzMnubkdVXWUj6hBlPKeyaCbVcwGlOu1gCI6znCaYYVYu5B6WiwcUIp1PCz/cn7rAXyUNkMyJRJttf5idIUcWzMGAuZAn+xbIeDRQQVx/PJ3KwW/aPRcpOd3oXTSyt4+GoP22yE9bFyCpyjOfnB+VS1EU4isrgdhcyC8buEZ0ps7P37L/JlAe66zmB0818CfhPqDXjvJ8dgpOymcY8/7oAYNZBEa8Z9uoUiNu9QydZLQ0fWZQ5z0TM98Pn6OY/22tgnTiqxddsF3l2NvP55MxW+3+MErL7KSOcHLoutN4OjFlSHwdx7yXTBa6/ifc43lEt9VeUz/ymqIgE90nfy4UTZLR4cExaMWupy5B9qpeFoEl91dmE3/1PDSVIhVHjKp2JFUxDpvaQI5L5lK3dsyQW0Fh+TrExi8zLH9K9cc3C2NUlVI/xRSZjceRrxaIpHFQZc5BTATlx6Lt/uA47ZoGXWZTPg8+AneDgW8WUIk4AX5HxO0FrOljEMsxVBMOvTUyjURqlT0q7I+yn6ZrJAOSsqGe8ryRGD8Gp5r07C9L/+lbMhfFCOcYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01XcdggB9L765EYmyBVMaVWA",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0041",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.6,
+     "evidence": [
+      "Store order OL-DA335E512C (razorpay_order_id order_da335e512c5172e2): amount_paise=11415, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "get_payments_for_order returns exactly 2 payments, both captured, both BRL, both fee=0, tax=0, refunded=0, same email and created_at=1526646703: pay_232f63f31149e5 = 3105 and pay_942ea1b1c2c111 = 8607.",
+      "Captured total is 3105 + 8607 = 11712, which is 297 more than the order amount 11415. Neither payment equals the order amount, so this is not a clean duplicate of the same charge.",
+      "Refunding the later payment (8607) under the DUPLICATE_PAYMENT playbook would leave 3105 captured against an 11415 order, which would underpay the order. The amounts do not support that action.",
+      "The matcher's reference_amount_paise of 3105 equals the first payment amount, not the order amount. Not a 100x unit slip (11415 is not 100x 3105)."
+     ],
+     "root_cause": "Two separate captured BRL payments exist on one order with different amounts (3105 and 8607) that together exceed the order amount (11415) by 297. The cause is unclear from the data: it could be a partial or split payment with a mis-set order total, a duplicate charge, or a data problem. A human should check the payment-gateway or order history before any refund or amount change.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Do not refund either payment automatically. Human review needed to determine whether the 297 overage is a duplicate, a split payment, or an order-total error."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4937,
+   "output_tokens": 1068
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

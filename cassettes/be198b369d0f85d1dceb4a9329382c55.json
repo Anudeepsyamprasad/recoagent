@@ -1,0 +1,47 @@
+{
+ "key": "be198b369d0f85d1dceb4a9329382c55",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:38+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSwQcKEAgUGAI4AUIIdGhpbmtpbmcSDPjc4fVyjxaGPbpBxxoMgZBk+OkEIuF4eQb9IjBcnxJtH/YEfSXeVqsXp0qTX1JxTalfhrO6Oj3PGihAGNDK/xSJ30d2gNr7cAVR0RAq3gYD1v1AC5pGjwbFQFH65+lm2L7MzHgUwwMAY/4CbEv54a58ZvCHVRBfRQdKbFqYlT9H8x1y5RFSDF3Gsx7g+HTTlk79YxhbHutK9GpcVnYkkigvyvv13qQbJO4C2m8mnAwQqAlBhbI0FpQko0Z0C60b6nybgekz/yFHtYFLsK8ENpXkQpy4cb92Dc/vZTe0vYCvn8xchCoX0MPzWAGN3Yw3NgzQHjhJZBjUlTNpqoLQlzREvJV0z6yveJ+gB80O/EyfO89QZrSeNrRPyuWyER/Pjox1M46admoG5qNYGa70KLtbxOYQ7UpzXQhO76A8518rz2O9yJnVTNQWQJVkPBhrNmdsloGtywW09qdzNzGn7GIso7ljpTrpJZiUs4BrHXwHiPDcCwAVn/Uz0ij4gLYdgb5I5tH7o/gLwNqdFxvReA+Zgui17C3UmmIoOcVOkV24IvgKakFSsfIrrVjQ+TfxJmf1ekCEFouElPmht68BEKWo3962aawdtQf5WJELJx2g4XhqjTP7HcYOKfaR732D1nN5G6dtoiB4T4CECBkqlrnFM6bQDUYmKoHTacW1Af+q8MVWMLazw5YsjXE9jZpTt8M4cr7NFcMP4u6yYFTucA7EQof47yLB07boOjqEdjQUzXDyhVfsCiIpOhT1YpilCHdsYp6sy/+nDNoc/1v+IvN/Vw7JM334Mq6je6mZ2fvJ0T4l34OvdYFuSSs/p5jBX6JfYOfb6RN56oREtBT5Ju5GwzMH0i8ZiuabHcDlhdt+16GvXKF8OZp5N0s1+J5TGHSrJMqqHlnSF7R2mqEy1Ke48klLcTtgkpQKvSwUZctepXsRRLSoDDB1HMTdtVD68ZkGzwWE0kaT3t9BiF5D+bqy68RegXKmIVGui/q6FjdvNCsS+Vranp43GvZgDDt7MKvdiQ03ta3TteqgL/rF2P4hGEN/woqg2we5X6eP3gXHgiMnvZAaHKLYXpURLqYPM8NNwekjlPV8VbNpOZtQMCkexgCz9ltALENvEPujBCJstA73JqglWLxEGAbzezrxmNbFnBZoHSlr8Duw4xSp+LspL2JXrpZCOuduitx/OsVtZQovQQiDU4IgUDS9dbWzmxQ73dnEO2W5lxRx4K20g+hqkh3V05wzTI/EJougGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_014FgKt6s2q4V4UsYvsQtyHC",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0034",
+     "category": "MISSING_PAYMENT",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-BFBD0F9BDE (razorpay_order_id order_bfbd0f9bdef84302) has store_status=paid, amount_paise=14346, currency=BRL, refunded_amount_paise=0.",
+      "get_payments_for_order(order_bfbd0f9bdef84302) returned count=0: no payment attempts of any status exist for this Razorpay order.",
+      "search_payments(amount_paise=14346) returned count=0: no payment anywhere matches this amount.",
+      "search_orders(amount_paise=14346) shows only this order, with has_captured_payment=false."
+     ],
+     "root_cause": "The store marked the order as paid, but Razorpay has no payment attempt, captured or otherwise, against its Razorpay order. The paid status is not backed by any captured money.",
+     "proposed_action": {
+      "type": "MARK_ORDER_UNPAID",
+      "payment_id": null,
+      "amount_paise": 14346,
+      "note": "No captured payment found for order_bfbd0f9bdef84302. Reverse the paid status on OL-BFBD0F9BDE after human review. Currency is BRL."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4290,
+   "output_tokens": 671
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

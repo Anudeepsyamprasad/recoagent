@@ -1,0 +1,43 @@
+{
+ "key": "d2d8f1c0d5fb0a28c9688e469f284b10",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:05+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01GfYR4mYjxrtx5Tpwquxt44",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0003",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-06D7E8A85F (razorpay_order_id order_06d7e8a85f5cfef5): amount_paise=6372, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_b5bb8b5bb9009b: status=captured, amount=7202, currency BRL, amount_refunded=0, fee=0, tax=0.",
+      "get_payments_for_order returns exactly one payment (pay_b5bb8b5bb9009b), so there is no duplicate capture.",
+      "Difference is 830 paise (7202 - 6372). Ratio is about 1.13, not 100x, so this is not a unit slip.",
+      "Both sides share the same customer email and currency, and the payment's order is present in the store."
+     ],
+     "root_cause": "The captured payment is 830 paise higher than the store order amount. The cause is not determined from the data: it could be a price change, a fee or surcharge added at checkout, or a keying error in the store. Needs confirmation of the intended amount.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_b5bb8b5bb9009b",
+      "amount_paise": 830,
+      "note": "Confirm whether the customer should have paid 6372 or 7202 BRL minor units. Difference is 830 paise. Do not change the order or refund without confirmation."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4498,
+   "output_tokens": 651
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

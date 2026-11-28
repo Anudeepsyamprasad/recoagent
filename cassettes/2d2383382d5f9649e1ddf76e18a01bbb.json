@@ -1,0 +1,41 @@
+{
+ "key": "2d2383382d5f9649e1ddf76e18a01bbb",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:57:59+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01DBiJyHmjUWCkXruLFk1AmF",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0002",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.4,
+     "evidence": [
+      "Order OL-033CCFBDFC (razorpay order_033ccfbdfc4d2967) has amount_paise 5996, store_status paid, currency BRL.",
+      "pay_0714ae21d45736: captured, amount 3082, created_at 1493117718.",
+      "pay_be4e3612aab04e: captured, amount 3844, created_at 1493117718.",
+      "Neither captured amount equals the order amount of 5996. The two captures sum to 6926, which is 930 more than the order.",
+      "The amounts are not 1/100 of each other, so this is not a UNIT_ERROR. Both payments have amount_refunded 0."
+     ],
+     "root_cause": "Two captured payments on one order with different amounts that match neither the order total nor each other, and identical timestamps. The cause cannot be determined from the read-only data. It may be a duplicate charge, a split payment, or a store amount error. A human needs to review before any refund.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund either payment automatically. Review the customer's payment history and the order amount (5996) against the two captures (3082 and 3844) first."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5652,
+   "output_tokens": 564
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

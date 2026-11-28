@@ -1,0 +1,36 @@
+{
+ "key": "3893d70e0e52852e465a7ef1eec7d791",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:34+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS1w4KEAgUGAI4AUIIdGhpbmtpbmcSDKY1AChMq9Yk5G2cqRoMgvXlNSLydV01GttWIjCSq9HKhpiBXXIbOvENFHb0sboBXIoOhIiFzU+n6gGernfv3LQo8NsfH5webxBE930q9A1pRYPSfe3rTXvuqOGPyF7xmSDtorXt6p+knZWP+OZzGbzRF5Es8g9WO3+uWrnHTnuUxL+XkY7iPqmbDnqS53fsb0TIZ9LffHNxU0mOpEOU9gWdiXBlOavQIwHEqAKUxD6Crigbqv82fBgl09C44jcbqUbkG1RZMMa4WyUoAMo9BZsXLTNJFMo5KAktIabbOfVIZUDWWsCCco+VHnOM1VZepeeQK4jo0ndlVkVV/hHTF+46rUAk9YQeUYu2DvjpdWEKMHXap9A32pexXw7IBvKlIbyU7N6CG7OwXiBcoV37EV+cSIbxvvojcTiBgd1niuJeQ68E2+831t1P+1Bw8S7F6FF4QxQAy6kqR/3SIuMWRWPAyTxQHV3cAjdxoG3ueOaNXDDNyqSsF76ZnjJEkqYMMfJiK+FROz/MDHmSdg15fOFfOji2/1qjq8cyg6whMSTQQ/SVDrZ1IiVTGe/eF7kB4KvBezfvGBhj8JnmPMyHXUNXZHdHD3JxtEeUfVoddRxWKkwaYmzNX/XvCfA+sOic3b1YJ7xb3JYJiq8qg7XaVriNk3bZ27mjXXJ5yAWgjAkzn9loiD8B3tr5wVOcZcn+AUV6p3tzkcF9EWnZKStKERNmgz1uASumSuZ4kGQBKYWKxvzCueniyv5u7wUt6MUKc5QKh/uXO8OXWQx+vxQyjGt2KnmrfMVUN7fxT0thoiuszPcxpccnfDaV4T+RQ7qWQUiM8lmxSofg/YpXR4AGOLL57QxW0fUBKnmYh5SV/fB0BF1ECyIJauEkGopYtyrgKVLiC1iZpqfHjw7kjA4QleEvJpg9Yjl5+7K/0g4X1DottpzODofpnuN43pGzbaTaEqwqRq+CqiDWhtb+OqlF5cQR9kgzCY4KOHRnp+yKvEN8Ui4z0+0g4P5v/g14E6GE9aEqxDrJ8QiigG9xf5+At8rDLmeJdzMauMfidUX6pH15w95v/nFBwuICQvbcqKLPdOIMb7IuDXp7sANv3edAhQ9GJPkinlv/W7jxQRDNSWqQs4gwspeBT0KPyd/5gQJMCy6q3nCuc7PrHXb1DySz+BJ3uzXCFqano3hGGH+Xp0fy2ybPZcKtR4nk6+iaRDMWmwLT9C67l+vdszzv8OG4oIdzR2y9TyL+aY7A4DEB5LHTIEwYnCJRP3veWnPzVv0onS5ULGKbDH5wlCbfW3RdbC+ZD7rglYmWSNFqn02rvmxuoVVvX1KdeBrdovUwu+D6U+2LV3wT563E/HowgRdXyweYg0h3sOKavO6BeweKXSPuHqwxW60vCIAXF7yVr7QeesuQv5/T7nzq+ULVAmU2149r5sts+AS3tlmOC7omOPg66PDdXCb/S95VWh2J8C+ZYUKUigLMFGwRZmgeO6YHYSPMw2n1YFflh0HqpJ2S6OXJa0PgLC5xP/WGPhSp5wGazARgqdw6l7X02cy6lGWhvWnwbbhEp1cdHokl+L6ubTW57jhcqtCgXPfZDP4nK0aMcA+c4JZgQr5y+6SR+kvqR11VMuroJ8rzm8tOIC2s7llw1BnGu9nEmPC/KPpu7Z1lb5ootw4SviL2N8I/KbY8DIOzbF7KEnuUvHpV4yp8g0ONOTMW4ctI4ByPGPT2WlYjmxMWYemwiE296eDog1uV5UJ7eIacw7XpBfpSwhXmdap/ObHna03B6GFR5QF4jyr3aoLPM+xGQ8LBeScym5K6vY5fZrZb/ZgksiiMEWPeexQsD9kFNZFbyMjHkkzQ0CPsZ4RjebYThrXWeC/TR2yp3utlJ4jeWvyQqgeB+8mj7vCXjvW9g4UMKVD0obhge+9+wGUV3hb9lJclVhezIHu4YDUyYUSyfcuZlMfLKTiq3eh1ef3/oBbBew+xPu9esMp8+He2bDupt8U8Tvi7rf+2vLCb8D2PuvppUyTxvDwvOPhg83bTzVmT6rUp0QajuS5ERsi+3KjqbG5Z5DjZM6LbNIJzPhadgo9qmBeCdBXswUwnVRJaHh+bAsqXYtx6rqFpY36BRCGj7vBhAjNNxB13iEx3xGdMOfS1noT5OVxPuek5rJmUQj75BTl5m/bUpMhB01z/Lj/WuYyKcIu0UlaSigAZwWbkpd/sp/sxxPo01PCcZFlIN/8COXgZqJWj/gR3xa3PMfrddWUCbmVwe09mkp7R3BJ3YeDfZ8DXugCNqnGp3SBbKalJk41XUp2ofdu8R5iZPoD+VUQYVDHGigLucY7SM/rKW24xUt2A/6L+2vcfhx49xpQ3JSeXxtbUfMnk4dkRMXfCtHURjDbhlXRNkUe4fCgdQneqcoBZleDpbkJeiTP0xGlJKtOhqlTgA1qBKNJyYpOPUO2QZXJBRtd9fFwJE+RZ8PMTvdarQMpwTK7OI1nbGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_0117nSzkdukKb2FY3UuwhYbw",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0043",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.4,
+     "evidence": "Store order OL-E003D94282 (razorpay_order_id order_e003d94282e5f1e4): amount_paise 11632, currency BRL, store_status paid, refunded_amount_paise 0.",
+     "root_cause": "Two captured payments exist on the same Razorpay order, but they do not look like a simple duplicate. pay_4c2347165187f6 captured 7579 and pay_c3428fbe85a96d captured 4927 (both BRL, card, fee 0, tax 0, refunded 0). Their sum is 12506, which is 874 more than the order amount of 11632. Both payments have the same created_at (1494451347), so there is no clear \"later\" payment to refund. The 7579 amount also equals the reference_amount given in the exception, which does not match the order. The evidence is contradictory, so a human should decide which payment (if either) to refund or whether the store amount is wrong.</root_cause>\n<parameter name=\"proposed_action\">{\"type\": \"NO_ACTION\", \"note\": \"Do not refund either payment automatically. Human review needed: confirm which captured payment is valid, why captured total (12506) exceeds store amount (11632) by 874, and whether the store amount or the second capture is wrong.\"}",
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4327,
+   "output_tokens": 1046
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

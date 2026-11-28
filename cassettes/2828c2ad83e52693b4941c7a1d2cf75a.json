@@ -1,0 +1,44 @@
+{
+ "key": "2828c2ad83e52693b4941c7a1d2cf75a",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:27+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01SZQ7euWi5GDuL5roZn8DGz",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0042",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-DEBC12CA3F: amount_paise=7665, currency=BRL, store_status=paid, refunded_amount_paise=0, linked razorpay_order_id=order_debc12ca3f03ddd2.",
+      "Payment pay_9a8929ff62fa1a: status=captured, captured=true, amount=8200, currency=BRL, amount_refunded=0, fee=0, tax=0, same order and customer email as the store order.",
+      "get_payments_for_order returns exactly one payment (pay_9a8929ff62fa1a), so there is no duplicate capture.",
+      "Difference is 8200 - 7665 = 535 paise. The ratio is not 100x, so this is not a unit slip.",
+      "Matcher signal amount_differs:order=7665,paid=8200 is consistent with the tool data."
+     ],
+     "root_cause": "The customer was captured 8200 BRL minor units while the store order records 7665. The store amount does not match the captured payment. Cause is not determinable from the data; it could be a store pricing or totals error or an overcharge, so confirmation is needed.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_9a8929ff62fa1a",
+      "amount_paise": 535,
+      "note": "Captured 8200 vs store order 7665; difference 535 minor units (BRL). Confirm which amount is correct before any adjustment."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4388,
+   "output_tokens": 684
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

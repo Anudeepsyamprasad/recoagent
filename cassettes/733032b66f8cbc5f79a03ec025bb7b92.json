@@ -1,0 +1,47 @@
+{
+ "key": "733032b66f8cbc5f79a03ec025bb7b92",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:09+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQShQgKEAgUGAI4AUIIdGhpbmtpbmcSDE26J+k/S1ilBgXwBxoMLmDAeDalM4HcSPWwIjAsTNDLLcRf7D51Q0O5TpP4E+713B5hdaEGXImIFujWkHQRtDbdDhSwutLhiMrFu4MqogdJJ9eP1lwAfpr4vIlg047ZK8mTcECC3k4sHAz9U2h9CIsRb8VT2EiF69P5Z70RYTk05UC7BP/+iruU4He7NGRrqh2DqlwT9qhOPT8t0vGmH0shzHcT1LiZfrhffF3VS1RdxL4bHI0xnzu1jtUpOuuGM2DvsBVZYKJ6+ZkIFsLs5J8SvpFOCCtxnctOlTkkJVKHe+1EoAdfbKl6BdodSqGF4dJSW41gsLkddvXCN/qX99VFCaau05FTfieoaESE+lafxYhU+NBPjdFictRCKjHY0PZgxFovx/SsGSVGh7mDSBcIOkUt0+3ZKULmpLm0GRpBxBocm+p+AsL+D4ObIau49C5Ls+20wiMuLshylQtyR+uGxsrikIB4aKAYd3veAjrYIJXeylqON6inEaDFaQAcT4E49WTa/mH4oMd5BN525aw11K+QutmH2Ugud0PZhNk8Tr4dC70keQM3YSf0f0xO2vTdKG6LHFrtA7m0ojhHA9fwsgO2z2tm7llaZhdHK0qjo1tkMhzhDJNipih7I25gUnjDRdY0dV0GNRlcv0TaFef7oUEEc33KquRX7ve2iIbVefkHbAe/WbbW66ADNPg7g6mujTb3wkitClkEBYmFaPTzx7s7tLz+/Dkw6pHey9Bg31UsQC2ueb0L0JiKaFmO51uo4vHlBVbucT4dGrdAiYU/pnmJClAEaAxPPDe3Q9fwGcOjzdX4cSXkNIvtNtndsj9TL19ybTU49NepbWLIrYpo3GjHsYBlNX/0XQqN0uyL5fy4wHYlEYyQSPSjfmz2KtwaaAdhDS0mMFIuMOizEkKDrGObkqT2AN53gpJi0g5mZ0KojXI2W49a2jjxW4ewxNrKb+pNfGI+lafZFgHmOWIPgyQvzjbw2c9t8ZnUtiyQ93YtjvNixF3SZmV+AaioGEz7rRG6xoGASDzvgUes9EoBJCggVmMr4UlB5hrLp+w3SL5KlfsN+wCFglxrHsgqgil3pAZRVNqUGsuPs0Xp25OE0QOfXCKjBoO3sOcFqGiC1fUsSC0TIzMumNOm8Ji+zYGjIojysGwoYlGIcIfJIVidYF3A2MbegOGHLEBOpOtoQxShUDpcpanTXoZj91Im4LAfcdhGwCs4JW7LJTx4SGX1dXc+7THhMweRLKq+HJ4x0Tz13YlhReMHHtjUC5l/Vdk3kL0osa7eb40aL2BYS3MKr/JkXKgccLg1b2iPjjU8G/eAkG+HYRRusMnePsIRcogYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01PTteixXsEpMJkBYAiekEBQ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0030",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-AC75A9BA33 (razorpay_order_id order_ac75a9ba33bcc9ce) has amount_paise=6578, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_26d3435d2abf2d is captured, amount=7598, currency BRL, amount_refunded=0, fee=0, tax=0, linked to order_ac75a9ba33bcc9ce, and the order exists in the store.",
+      "Difference is 7598 - 6578 = 1020 paise. This is not a 100x unit slip (7598 is not 100 times 6578), and there is one captured payment on the order.",
+      "Order and payment share the same customer email and the payment was created in 2017-12, matching the order date."
+     ],
+     "root_cause": "The customer was charged 7598 minor units but the store order records 6578. The 1020 difference is unexplained by the data available (no fee or tax recorded on the payment), so the store amount and the captured amount disagree and need confirmation.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_26d3435d2abf2d",
+      "amount_paise": 1020,
+      "note": "Confirm which amount is correct (order 6578 vs captured 7598). Difference 1020 minor units. Currency is BRL, so the amounts are centavos, not paise."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4078,
+   "output_tokens": 798
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "key": "299ccab9dbee84344c82a6059d53ff11",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:53+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS+QkKEAgUGAI4AUIIdGhpbmtpbmcSDDEXiLL56tz4a4CtqhoMtoa6x1rZv26t9wtBIjAFnJDMhvJPrdqBNSqKRxwFmZPijA1YRZf+5pgkjO5NUFPSG02nPzJwa5haYQ5+pisqlgmx3Sy+DKFjyjMphxaPyA/jVsKc2iCWWJZ+dsgJR4aJpGItJetAIV9mBhqvtVPfwzoF9O+9AmMLasXgh0rVgxGB+8c5KdhXDTdyr0VOXl9FIpcAWex7ED8+RLk1UJQDkDldLr9eVaSm20wkl9CW13+qvCok0TDCF2P8iwic14W+FMDworxxoyOOw1dS5halm24czA/MiwW2drTP8jzthhHKxR3tY0nLsEztEFkJI2T55n1MZt8t9gP449GwOpsim1MRO5yxYsAl6gjaH93EvOZpo73hYbbC1XUxj2UmMoNfVktcufva7Ecleei0Cf8dFg9lLFX0BAGN63dbZFmP5oT21D7wQS7AzCAAW9XlNjGgFfIyYJylmGNSo3RWZNVHHC3keB2BCD725lnKrEMA64XaTH5mGe40noG9j+phhdUsX0PaSd1ypTd80ce//ep8aMguMrB9JSKt9vHyFhQKodPybzKLPL8FDG3wMZyDC/M6lanB/PE37BGIzGFZLjYmMvyWnThwALiAD9/WaigU8sL2L0yx6Agh8TM2ZVsu6Y1AmrdJJk7YY99s9hhfAZTYb+bkQp2OT7MTyWxgUtMtkGZTLofZPikXY7DwZOa67PvklWsmmlX7ARbIrH/xlZIX6fhIENKo2hHp8DX5TWrQFth8HqlDxL9JY5kYGmrWDL5YuNZCd0gJ2QH07kHPPqC58P60fmdYlz2DmWi1SosJeAhQ5MS/0CAVyTOyJvXC8XXBkJr0tCNbtLIbjW99yp8hY8JA9Rlm7EpjeYd8b8DDzYSRfT6CTpz6WZjvLdJBIxZ1uFi9Bezhu6WFSAGV2oCHw4xo2ujzhe/P+GYwaJYngesmbVlGTGX2h0O18uTIQXiwj8sOKZNyE31xVT9D2U65xHAMA8uY20ps41FCUURuopi+SMFyNLnh+nZIDy9G7ORB2GMzBkNf87o92LhORPmD2i4w6rQvUKCwUaX7RZh7GG+QZ+CCxjdXkXaCXz0G1NeJAuoPWlA9Lare50bRxKj0gThaxDpCYiVQ+gRpOBlZNMi+Wle9DEFL2uNUeMc9ZOsyMlslaiR8/Y5YuoNA8SBsYFYnamfzU7ua2Arxdi23kXGpn+wcGlONFhAF6D0OJfQNK56DfrFXXaKQizQf0Rbt5NfcKMtT7iPshSAIPdoUg3GXtnhsRk2yOMetF3bvcV6HXQ6Fznzm9KvuPbSQ5b8VwhV36bdoxSx+/PkvGpQTskFPdC5r+5RI+yL6qEG4DCdfMRRr04ZTikuc7gebLbg9TnwIiH/GtefDfC00L5c368f+F2ZZkujkmkzfqRzEagU+6Zsebc1BvPFQ3BZTPfRSAET+U6xYZru13W4hBwM9AXXUCo5NcOKROO6M+0xQ3+Wul5bzbl4XX9CxTjvq6WdrxHCoe5/ZC0zB9p0ylRSYK1o1m0atLg/C8KZUfqa9aOWNjJx3Pq/jMmdFTPNgITqyPJMxsugebTebQx1MkC/3YKOMJCJtiSFA3ZejFYERE9mJ7rlnqS3whtD0CDJE1KZ/pr1qELJMHG/z5kPJhxL67/0goyE54PDuGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01A9wj9jXw3927LdDgoVKXgj",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0010",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.8,
+     "evidence": [
+      "Store order OL-3CD7A167D6 (razorpay_order_id order_3cd7a167d6f4300d): store_status=cancelled, amount_paise=9934, currency=BRL, refunded_amount_paise=0.",
+      "Razorpay payment pay_dc4c806067208c linked to order_3cd7a167d6f4300d: status=captured, captured=true, amount=9934, currency=BRL, amount_refunded=0, fee=0, tax=0.",
+      "Amounts and currency match exactly, so this is not an amount mismatch or unit slip. The store order exists, so it is not an orphan payment.",
+      "Store shows the order cancelled while the customer's payment is captured and no refund exists on either side. No existing category covers a cancelled order with a captured, unrefunded payment, so this needs a human to decide whether to refund the customer or reinstate the order.",
+      "Order notes are empty; no instructions found in data fields."
+     ],
+     "root_cause": "Order was cancelled in the store but the payment was captured in Razorpay and never refunded or reversed. The cancellation and payment capture are not reconciled, and no automated category applies.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Human review needed: either refund pay_dc4c806067208c for 9934 BRL paise or confirm the order should be reinstated. Do not auto-refund or auto-update."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4064,
+   "output_tokens": 939
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

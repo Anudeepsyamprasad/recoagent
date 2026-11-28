@@ -1,0 +1,43 @@
+{
+ "key": "03a2b30ca9e98635d49ba57241e9cffc",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:18+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_016jw97yComsZKRANkD6hkYt",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0047",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.6,
+     "evidence": [
+      "Order OL-F1C86B9191 (razorpay order_f1c86b9191896bcf) has amount_paise 5580 BRL, store_status paid, refunded 0.",
+      "pay_4ada80d1d0aa94: captured, card, amount 1565, refunded 0, created_at 1522356446.",
+      "pay_bcc6ae81bf9744: captured, wallet, amount 4195, refunded 0, created_at 1522356446.",
+      "get_payments_for_order returns exactly these 2 captured payments; total captured 5760 vs order 5580 (difference 180).",
+      "Neither payment equals the order amount, so this is not a clean duplicate of the same charge. It looks like a split tender or overpayment.",
+      "Matcher signal multiple_captured_payments:2 is accurate, but DUPLICATE_PAYMENT would wrongly refund 4195, leaving the order underpaid by 4015."
+     ],
+     "root_cause": "Two captured payments (card 1565 and wallet 4195) total 5760 against a 5580 order. Neither matches the order amount, so this is likely a split tender or overpayment that needs human review. No automatic refund is safe.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Human review: confirm with the customer or processor whether the 180 excess is a split tender or overpayment before any refund. Do not auto-refund pay_bcc6ae81bf9744 (4195); that would leave the order underpaid."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5908,
+   "output_tokens": 701
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

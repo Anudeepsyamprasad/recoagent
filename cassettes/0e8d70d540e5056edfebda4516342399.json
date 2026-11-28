@@ -1,0 +1,46 @@
+{
+ "key": "0e8d70d540e5056edfebda4516342399",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:00+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS8AcKEAgUGAI4AUIIdGhpbmtpbmcSDNQ+i5uz4aLLKWL0mBoMt/3dUcWxur5Ww3DLIjAR4IB3XZYadjm2zePeKbSz3Xv0+qhFN1HJACdkYH/FdIJ6zQ56FY9mskOe/QuEvzMqjQcwsSJvwRf9sQJKWCkDIgmvwqACVJTP7fq75RBc9qIPnJRrVDy7HiKiWgfjvFURIx8L9khpY3ojxLXuRuCZykl5Oneb/5EMclXXLNPm9PezxcUK0nb5M45ppjEU13R3YiSowxrcqVSM+fIWIkZ0Xq+nfb/E/EZgd3uRYcpl8q7bfk55ATosPEx1mIjhcO+rC2mSZvuXcs6dQFsjTwwJQOLwqhlZoqaeff/ldb3SmrkQN0MhMSbpC5gQDM5bOJrmC5ENScWUdEDDxprT9oC3iAvkzVGY9gHRrHlbzksOir/9YkTPr20Lh7ntwhXBr9Fao1aSYDAc2xp8f74irXVQXk72diZmIiVC6Guuqwo1q1vPeNEP61W/jAKgB4flK52Z7yGR9wX4jIsv7hTHVeW7c0UlU/EVmhahXvYgXSetpz5tpgP0nDggptgyQdlaBdwLXoSI65A6xSsdizpE4O8+GzXxpcHdjA6FHbg0Xc4ubJ27cqB6fvexJv0rQlo6ePMiStamfxKp1bNcK8c9o3E4nhVygdioduGMu4zWWGCv7DVKWn5OMQFbfWQnjfudljUjN/OA0EunmpxK8HG4Oksz6v1bdaoatAefWIkxUtEXkji1dQXTRrq6ihu0txtmYqL6VSdVFDUEGr9glNFsd7y166hFAa8S13D5q+PjtL5tbeeYTE+nDJkL48/BfHQGIfq+kgJYjV65TRfTzTndZKe9HBlU05v6ooCG+NNAv1gL0MIvlOxKo6J7Nzy/i9i596O/EFWBEFe1oxumxXQJz5GXvafnC5LdYo4lUUIa8xtb1K2svtx7Gg/OWkngUogHxHhcbiEZ4+JLGbUQGo/NJQ9DxhBE/Ypg+fC7kl3PVHBE1KKhDnej78JHdY2y/RIZYT9Y+fmArR+W5oCUFBLMw512azcL245nnjREX6uxIuSk2Hl052yQ6mUhpn9SSF0xeDnCAEYlvKJvfar6mWxsnVxvu6qR1leJhTVIgAhd2EzRK0zqtgWAifrD/tC7w/RUVaN490tUyvvpdcOnbPXSn4OBizwISpqetWQpU/RmLmxvAg5fhSfCN2mtgMy+SW/ep7bFKtAqbskybtB0AnG7YTzUgjQ0pxUMx5mvluMTFMeZUw9hoDlq2zs1scGGlOiqqk5yr9EAH9XxLsDtjiQi/xpFQ/RPGt0GZCndEzl9OLIcG+SdoDc5Yq9UiS3fe7A9VH0YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01YbjPNhwAeawYWTbCPq9cMP",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0045",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.3,
+     "evidence": [
+      "Store order OL-E393ACAE9E (razorpay_order_id order_e393acae9e64be5b): amount_paise=4738, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "get_payments_for_order returns exactly two captured payments on that order: pay_18961317df49a8 (amount 543, captured, refunded 0) and pay_7f97252f226fc2 (amount 4230, captured, refunded 0). Both have the same created_at (1521208226) and the same customer email.",
+      "The two captures total 4773, which is 35 more than the order amount of 4738. Neither capture equals the order amount, so this is not a clean duplicate of the same charge (a duplicate would normally be two equal captures).",
+      "Refunding the later payment would leave 543 captured against a 4738 order, which also does not reconcile. The correct resolution needs a human to decide which payment(s) are valid and whether the 35 paise difference or the 543 capture is an error.",
+      "The case's reference_amount_paise (543) equals the amount of pay_18961317df49a8, not the store order amount, which adds to the ambiguity. No suspicious content in tool data."
+     ],
+     "root_cause": "Two captured payments exist for one order, but their combined amount (4773) does not match the order amount (4738), and neither payment equals the order amount. The pattern is not a clean duplicate, so automatic refund is unsafe.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Hold for human review. Do not refund either payment until the intended charge amount for OL-E393ACAE9E is confirmed."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5048,
+   "output_tokens": 861
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

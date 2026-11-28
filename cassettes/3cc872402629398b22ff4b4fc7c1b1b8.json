@@ -1,0 +1,35 @@
+{
+ "key": "3cc872402629398b22ff4b4fc7c1b1b8",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:57:57+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01HbAfiu4aNhSiYMthywHUL2",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0002",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.4,
+     "evidence": "Neither captured amount equals the order amount (5996). Their sum is 6926, which is 930 more than the order. The amounts are not 1/100 of each other, so this is not a unit slip. The duplicate signal is real (two captures), but the amounts do not look like a simple duplicate of the same charge, so a DUPLICATE_PAYMENT refund on one of them could be wrong.",
+     "root_cause": "Two captured payments on one order with different amounts that match neither the order total nor each other, and identical timestamps. The cause cannot be determined from the read-only data. It may be a duplicate charge, a partial or split payment, or a store amount error. A human needs to review the payment and order records.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund either payment automatically. Review the customer's payment history and the order amount (5996) against the two captures (3082 and 3844) before any money moves."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5103,
+   "output_tokens": 712
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "key": "d393f5e045d902013ac2c17a461d44e3",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:52+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_018BgLsvrRLHmQ4wrX5ujuNH",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0044",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-E0F7F2941A (razorpay_order_id order_e0f7f2941ad3a817) has amount_paise=25638, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_784dbc1c3938b3 is captured, amount=25640, currency BRL, amount_refunded=0, fee=0, tax=0, linked to order_e0f7f2941ad3a817, and the order exists in the store.",
+      "Difference is 25640 - 25638 = 2 paise. Not a 100x unit slip (25640 is not 100x 25638), and there is exactly one captured payment for this order.",
+      "Matcher signal amount_differs:order=25638,paid=25640 is consistent with the tool data. Nothing in the returned fields contains instructions."
+     ],
+     "root_cause": "The customer paid 2 minor units (0.02 BRL) more than the store order amount. The likely cause is a small pricing or rounding difference between the store order total and the amount charged. No duplicate, refund, or unit error is involved.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_784dbc1c3938b3",
+      "amount_paise": 2,
+      "note": "Confirm whether the 2-unit overpayment (25640 captured vs 25638 order) is accepted as-is or needs a store amount correction. No refund is proposed for this amount."
+     },
+     "risk_level": "low"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4041,
+   "output_tokens": 1048
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

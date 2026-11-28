@@ -1,0 +1,48 @@
+{
+ "key": "3c4807d61fb0e488e1d20e4cc6f69d68",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:01+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSqAgKEAgUGAI4AUIIdGhpbmtpbmcSDEKOOIEmX5JxoMBTihoM2TijZ0wE8qO1SEeUIjBS3y95yFNzhk0jx0WgBw1Buia2PYOsEYYZ6bc3F+Ygg95tZTCe/BfECubH7BBZgSEqxQdsTzNKEK08COuNMgIIbjj8fybpfVRMDhWVEf4Z7r/1CCLGowTaJmzmFxY1LCu84MbWxV9KkXHc0WQ9Dy/g36mjLCHBJtmr/rl07Bqv0m0P82DBZXvQHJh3CW5gZBEpNQulYkxM3winLQ1DsUeQB6WrzcV7VDx/RKq7kcYI/q8k9O6IhWn0WIZb7vFebPwEscLDugkK0VgKTGuFpIONvEhz9ZqNQkx7H3yISU4z/zvTBwf//61gYy7/fhGgN2Qiy3kfQKKGT5Oaw2o5gDdRfO9yJaLef9vbYDN8q3kbMOu+o+usEfGQO1zCgqFlbkZ/jTjZeb77VCZZHI95iwcBlOq5YxDtlgAKvxk9kc8uWLYuKNAqZA7aO07FefKCHC0u83n8yYilTlOuStS1JWU0lgcFh27rr6+pbvId6K6WJ8aQM5ayEqkUbmuJub+9v861EzTLzlzCs9WRnLMK/Wqky/alxMmme+WlNuNLdtHfJFxg4GEJgT7U+AjsIGDpEps/gSP/S0u4tga666C3JX8quQ9jeqqhWFFaYnOA6f905xrC+n7qO5J/zJVrC7cjVQqkNlt5P98O9XT/8szM0gzLDZGTt0qWKFqmu4YQcYWzLeIDP7fPqBF5EExCA4aObnJxLeVXo1e/+pKgsj2e/RIbCDAEWq6ciyin5fz5VD2gejQc8kGQa56QPOg04AOdkgqyrijpfzthpa8QPSqfUBlIFFoearJ3/tAzPwiTesxUXgL32DOHYHXbgG0PcrcWgEVGDdW3s7A4y0ZhhkyDKHoSlESwOwhsISiqvdrQ0VkIM0aAg8BoeuT5L3e62kdW3ca8QyYrwogsAEgQ1SLUcfCEA2jXoRiUBbdlIQ8sGQVZklFJn3QRSm8IrL4pfiWqbx183jjAlR38pdztCuvR/fxd+hwUY2BNEwTalAkvHmt7ZRyTmA33G/nirzND3hbHddEcSNsRsApwI+XBuPonfFzqTaykKbgm9G8igovORQLSLnuGd8Esend/bRNSBTc95RADMK/03goYJFblu+fjVaC21YReCwpUFLKHjEPhFrMmY8sm/qO5xnuygmgGp5nGJrWl6crRmhaRcUmaxJX8llxin4ZXwRE7OswsoGBtNuguY2ck7b/m+PVOO0bPtFgWS0MImxCjUWqjwrQqFB8T6rxK0H9GYRLdkiPtohZxSOkxFXVVgFR/szWJbddzp/u4pPS4y7PxjeUeTZxY2/KesjvWt9WjexX8ea/nTR07DbLBit8QpDfLqfTdYDPP1GpWweo7mJ9pU0iXaBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01CvUYDp4vZuJbieNvvLWvXQ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0038",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-C915C070EE (razorpay_order_id order_c915c070ee2f91af) has amount_paise=15227, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_257c4a85ba71e0 is captured, amount=16288, currency BRL, amount_refunded=0, fee=0, tax=0, same email as the order, and belongs to order_c915c070ee2f91af which exists in the store.",
+      "Difference is 16288 - 15227 = 1061 paise. This is not a 100x unit slip (ratio about 1.07), so it is not UNIT_ERROR.",
+      "Only one captured payment is linked to this order in the case data, so this is not a duplicate.",
+      "Currency is BRL on both sides, which is unusual for a Razorpay account (typically INR). This does not change the finding but is worth a note for the reviewer."
+     ],
+     "root_cause": "The customer was charged 16288 minor units but the store order records 15227. The 1061 difference is unexplained by the data available (fee and tax are both 0 on the payment). Likely a price or total mismatch between the store and the payment amount, but the cause cannot be confirmed from these tools.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_257c4a85ba71e0",
+      "amount_paise": 1061,
+      "note": "Confirm whether the store order total (15227) or the captured amount (16288) is correct. Difference is 1061 minor units. Also verify the BRL currency setting."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4062,
+   "output_tokens": 886
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

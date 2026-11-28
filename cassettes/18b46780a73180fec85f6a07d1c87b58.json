@@ -1,0 +1,42 @@
+{
+ "key": "18b46780a73180fec85f6a07d1c87b58",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:46+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSkQcKEAgUGAI4AUIIdGhpbmtpbmcSDA0NfDjinkB+QOMlEBoMsyNMzA7Eee9wf00hIjAlHtlR5bs0GmKjqsgb0H/sYHa39RbGmZBgzt573jwPBXnnP/lkeJM9+pBxOBt3bjEqrgb0PlwrdJYa8x8m3ynzzPK5g9DIUIzcEgVwpByhnq97U3R9DAj7YfDvQHLbdK7K0LUemmoIKKldyrWuOb/hrphV5yEQ+i3mhCmsbfI3jIAA52Gvbe/d1CDZ3gSHwCGpCZreOv95gYD2XsFZ7dCWOXd6B65HevSg6jW4ZaMTnjcMpnoqkYxaVdtCwJo7uSYzp3LyT8C3PR4++zIV7iBTGnYBI7XorVY49pmsHlWiPjx3Sz9r1S0GXUhILN59Le4wdFKUz8TsF0wx9b5lEYP5htDODyemwAXEzBPvVNQDyYP724h3rNT9sRVCzOEzNrsnw7RfhzlcCfK6X+AxOkPKTEeMb0EN22OjnlCynutBOBKK8m4xz/N/mAxNZTrlB3akjTeEmMk4G7UituOPerqnsOGtMB+/xkb1K1dCt8l1SPnIMavTE8o8MDZ6XO1qU0toQ22M0fAh2sqRrFV81ys7UVGHwhlaIRhp7x9ZEUz+nNUxARx8+EURCVBH9x45H01/L3zXmZ8OLaHJIpkiuddN8cAH/9L1ZfUyP+nek9Zkvb4TalohstJeNSJb6RdSQBGhuywp+d4FQO1L6GRyz6C+pCZ4xaN6YM8LYK+giOloC7D0DNx2kZkYovX6gsv7ShMyXNPM45jd/YH3ZXKFBoUBmgUSbiJdu9wDnFX8uKZ0r3hqwRSL+VIwZKBn16vv2hrhbPUn26OUQUaGXCG8fvVfgnlJITc5mWxmAGsBVKRM9PJRYqnV3XZpkRmD7HQs0GS+YeaGZAkp2vrsLFGqNAPNxFwEZkKl8iKxdWVid/M+ow9ipJzrbPlt+hyUkRHSTl0V4PUE96IpmxICbaSvLE+ExoNWqAcwZpAq/l4GYTjExkgpfvuvcQcbSTz458XD+wL2W1GF23X6A7Dzbd2jUbIwQteYf+B8PfvUWemwIKHtQ1rtAsnY4coQI2GrAlp9DhCFx3Mk99T01UeDED3OwyJ7NKJMFrkuwsZv5v1nQddj6HQF4JfukrUG8SIxvgJXc+8d9wlHsILimwCMxZAvCGzslH5UfF2+Au0QEdpQ1g63QNHojftnVjvmff2klQmMXcGUGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01VHpNjAqrZcojYGdzLHUAW4",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_ac78870b3bfcb1"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01MLQ3DLxYWxg6fpRcYb7Q2Y",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-C0341F028A"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3451,
+   "output_tokens": 245
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

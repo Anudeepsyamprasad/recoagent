@@ -1,0 +1,48 @@
+{
+ "key": "19c11dd6a72a71b71ee18959810730fb",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:51+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDOcwcF/Prj0VB7gfahoM08wGe5Od8T3EBmLIIjAsS4PUIoeuQx8Yd3juLtmJgLX0vj+i4qD00NEp3AlnRDCYa1+o7Z2ynv5qcvDSuZEq0wgjLmRopp+CKh1R+tdCZjZFNAHqfsyfR1tf0vhQGxEcO9B+Q2nEO55c/1Blw8dyD2pl6HNhpr+7kZKHpmw7JVIxQxpYpNFCX3bJPLchYxh3xqricPzzfk4LljsLBJTm2GlL/TgQSQcbwts1IGmthwKSeM8go5lzzTFCZCjW4/+xvc1WqtNAG0Qxi1iZB7T+hMk40jXoSQCC9nSGu4zCaVnILQDYCOgEqmTxqCzqZB0/qq/+jhv/UqsGgBokthdeNhaufSYjLL6lZef+HM4dISdRsvHDs9ObefVbVc9kQVJURbCOmPErjd8sEog1URtm0CvAvVb5PYl0ow91tVLtEKzGesP7dnChVHgJrzFssj9hwPl5f9BB1xmnKHILEi+pd9Nv3pYEvPokT80xcUMzU5vn6pHk5iF1wv6c2n+RI9qrcgicU5IRCQO3aBNk6gwXcv8jQ3gC7lTjxoIZadF25A0bxtOoqd6RHosquFT2YbsmRegwxEl5r1djY4esYyqj3VBeo1dYiNfp8VLEmnmajxTGFdZGqTnorLc/DU1dXzyh4SJz2YTen3hcvCGvs9uMA+V6cssPoI4KXV7HO1pAw8K9G0XWCCzrKhpeJS3c9GNz7pFWNQC4uEtkhSR50YyYvHqVy3Sdxeqzy022t/0dnn9YXQnM401+BuDj5maxvSkC5xIjcv8Elb92R8EV95W6jgBd3XTf5TKwjsyNvZ9T0MeRzOhx0ski8FaVCQK/tskgxMQKlkzlWCfK6i5ITJqp1r5UknFAF2r/lxrtia7NAmVHia32MExQrw87zdH9d1uw/NvtTCgPnWRsVx6S+7uGROFNnqAkWPCdaPML11IBpgDwkRZMFoEn9qE6gR+lHqNFppKmYfEqggoM5XNcp+vdn+e7fLvk7FM3AoOFcighSxERytnvroaJd4Ku7g1Av0XCTLYgRCclR5V3sfIGga/EnXASHDVQwVktWTO9h22y2HFTgDCe3MAPXryklQ8E9v4mOZnZquzbBcRtI5D6ifMYQLL8tD195h6MXFC+p+vqai9DlidMVESGUuM9gGMmr3y1+S3Hjj0wI6Y9ca4qqnGg3muK4MJzBF1YTBjzQgtiwkctCn42CGNJ4Z6I1RXUffs4lsBP7/7fN8NWmI7XuPhFFP0wBn4UU9SRjQNe9rOk0gZj+KUqKKoRL4Bkq2bylvHY0VWvqlBJFT2Dy16SK3QkaKidzzfHThUjPHSgPfjHXu3trgKa2xerfnv6NQ4i58XTQTRe0t38B/0nLF4cMsZsdvw3S/E5hf9Lytfsl9udH2hazcsqg3YMqKxsekm/68iSrAag4fyA0gg+x8Lyz3pN+E2cRESRUHLuHlGvYtdBeQ0S8+oYehnJfSwkNTNykP/BRNa2X3IsSi3y6LUuF4fdAPQE94m4w6oa+dl0Hr4+xxdDNFTlkwUY+l/5PEiftYGuktkMMMmE1kGqRqZUiQIrZIs2QB4YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_0151iPosbJUwTWZTvhhNyHMC",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0027",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.8,
+     "evidence": [
+      "Store order OL-913677ABAC: store_status=cancelled, amount_paise=13425, currency=BRL, refunded_amount_paise=0, razorpay_order_id=order_913677abacbcdc2b.",
+      "Payment pay_b62fb134f12f30: status=captured, captured=true, amount=13425, currency=BRL, amount_refunded=0, method=netbanking, fee=0, tax=0, order_id=order_913677abacbcdc2b; order exists in store.",
+      "Amounts match exactly (13425 minor units), so this is not an amount mismatch or unit error.",
+      "The order is cancelled in the store while the payment is captured and nothing has been refunded in either system. No existing category covers a cancelled order with an uncaptured-refund gap, so a human must decide whether to refund the customer or reinstate the order.",
+      "Currency is BRL, which is unusual for an Indian merchant; worth checking that this order belongs to the expected merchant account."
+     ],
+     "root_cause": "Order was cancelled in the store but the Razorpay payment was captured and never refunded. Neither system records a refund, so the customer may have been charged for a cancelled order.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": "pay_b62fb134f12f30",
+      "amount_paise": 13425,
+      "note": "Escalate to a human: captured Rs-equivalent 13425 minor units on a cancelled order with no refund. Decide whether to refund or reinstate. Do not auto-refund."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4044,
+   "output_tokens": 925
+  },
+  "model": "claude-haiku-5-5"
+ }
+}
