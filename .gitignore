@@ -17,3 +17,7 @@ data/olist_raw/
 data/olist_full/
 .pytest_tmp/
 .~lock.*#
+
+# Streamlit agent skills (local symlinks)
+.agents/skills/
+.claude/skills/

@@ -104,9 +104,21 @@ duplicate. Real customers often pay with a card plus a voucher, so 2,903 orders 
 flagged wrongly. The rule now treats payments that add up to the order total as one split
 payment. Refund and settlement checks are skipped for this data, because Olist has neither.
 
-The agent then investigated a mixed sample of 50 real exceptions on `claude-haiku-5-5`, and a
-person reviewed its answers (there is no answer key for real data). Results:
-[`reports/real_data.md`](reports/real_data.md).
+The agent then investigated a mixed sample of 50 real exceptions on `claude-haiku-5-5`
+($0.09 for the run). There is no answer key for real data, so I reviewed 20 findings by hand
+against a written rubric:
+
+| Agent on 50 real exceptions | Result |
+|---|---|
+| Amount differs (17) | 16 classified with the correct difference, 1 sent to a human |
+| No payment (1) | Classified correctly, proposed marking the order unpaid |
+| Cancelled but money captured (16), payments not adding up (16) | All sent to a human: no refund data, and no playbook category fits |
+| Human review of 20 findings | **19 right, 0 wrong, 1 unsure** |
+| Money actions applied automatically | **0** (17 wait for approval) |
+
+The one "unsure" (EXC-0020) is a reasoning slip the design absorbed: the agent misread a lookup
+but asked for a human instead of acting. One case ran out of its 6-step budget and was handed to
+a human automatically. Full report: [`reports/real_data.md`](reports/real_data.md).
 
 ```bash
 python -m recoagent.cli match --data data/olist      # the 200-order sample in this repo
