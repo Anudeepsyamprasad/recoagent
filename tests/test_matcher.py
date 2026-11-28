@@ -209,3 +209,42 @@ def test_failed_payment_leaves_paid_order_flagged():
     failed = _pay(captured=False, status=PaymentStatus.FAILED)
     result = _match(_order(), [failed])
     assert result.exceptions[0].signals == ["no_captured_payment"]
+
+
+# ---- split payments and missing data (added for real data) -------------------
+def _split_world(tmp_path, amounts, order_amount, with_settlements=True):
+    """One paid order with the given captured payment amounts."""
+    d = tmp_path / "w"
+    d.mkdir()
+    (d / "orders.csv").write_text(
+        "order_ref,razorpay_order_id,customer_email,amount_paise,currency,store_status,"
+        "created_at,notes,refunded_amount_paise\n"
+        f"T-1,order_1,a@x.in,{order_amount},INR,paid,2026-10-01T00:00:00Z,,0\n")
+    rows = "".join(f"pay_{i},order_1,{a},INR,captured,card,True,0,0,0,a@x.in,1790000000\n"
+                   for i, a in enumerate(amounts))
+    (d / "payments.csv").write_text(
+        "id,order_id,amount,currency,status,method,captured,amount_refunded,fee,tax,email,"
+        "created_at\n" + rows)
+    (d / "refunds.csv").write_text("id,payment_id,amount,status,created_at\n")
+    if with_settlements:
+        srows = "".join(f"setl_1,pay_{i},{a},0,0,UTR1,1790200000\n" for i, a in enumerate(amounts))
+        (d / "settlements.csv").write_text(
+            "settlement_id,payment_id,amount_settled,fee,tax,utr,settled_at\n" + srows)
+    return load_dataset(d)
+
+
+def test_payments_that_add_up_to_the_order_are_a_split_not_a_duplicate(tmp_path):
+    ds = _split_world(tmp_path, [6000, 4000], 10_000)
+    assert run_matcher(ds).matched_order_refs == ["T-1"]
+
+
+def test_payments_that_add_up_to_more_are_still_flagged(tmp_path):
+    ds = _split_world(tmp_path, [10_000, 10_000], 10_000)
+    (exc,) = run_matcher(ds).exceptions
+    assert exc.signals == ["multiple_captured_payments:2"]
+
+
+def test_no_settlement_file_means_no_settlement_check(tmp_path):
+    ds = _split_world(tmp_path, [10_000], 10_000, with_settlements=False)
+    assert not ds.settlements_available
+    assert run_matcher(ds).matched_order_refs == ["T-1"]
