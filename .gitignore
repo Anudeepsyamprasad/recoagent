@@ -11,3 +11,8 @@ docs/context/
 CLAUDE.md.bak
 CLAUDE.md
 *.zip
+
+# Real data: raw and full conversions stay local (large; licence asks for attribution)
+data/olist_raw/
+data/olist_full/
+.pytest_tmp/
