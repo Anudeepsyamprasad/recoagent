@@ -20,6 +20,10 @@ class Dataset:
     payments: list[Payment]
     refunds: list[Refund]
     settlements: list[Settlement]
+    # False when the source has no such file at all (for example real Olist data has no
+    # refunds or settlements). Checks that need the data are then skipped, not failed.
+    refunds_available: bool = True
+    settlements_available: bool = True
     order_by_ref: dict[str, Order] = field(init=False, repr=False)
     order_by_razorpay_id: dict[str, Order] = field(init=False, repr=False)
     payments_by_order_id: dict[str, list[Payment]] = field(init=False, repr=False)
@@ -71,4 +75,6 @@ def load_dataset(directory: Path | str) -> Dataset:
         payments=_read(d / "payments.csv", Payment),
         refunds=_read(d / "refunds.csv", Refund),
         settlements=_read(d / "settlements.csv", Settlement),
+        refunds_available=(d / "refunds.csv").exists(),
+        settlements_available=(d / "settlements.csv").exists(),
     )

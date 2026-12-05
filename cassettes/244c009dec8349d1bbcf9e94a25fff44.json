@@ -1,0 +1,37 @@
+{
+ "key": "244c009dec8349d1bbcf9e94a25fff44",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:35+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01THCNAV7qhee5Ysi3ZGssxE",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "razorpay_order_id": "order_bfbd0f9bdef84302"
+    },
+    "name": "get_payments_for_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_018SvSCqbkQfJRKyzkMz5SMk",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "amount_paise": 14346
+    },
+    "name": "search_payments",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4032,
+   "output_tokens": 122
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

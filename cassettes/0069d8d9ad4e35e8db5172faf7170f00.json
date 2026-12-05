@@ -1,0 +1,50 @@
+{
+ "key": "0069d8d9ad4e35e8db5172faf7170f00",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:31+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01KuqKkAVNvcNnd6cdJFvb7t",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0024",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.8,
+     "evidence": [
+      "Store order OL-847E04C1FA (razorpay_order_id order_847e04c1fabd2974) has store_status=cancelled, amount_paise=4911, currency BRL, refunded_amount_paise=0.",
+      "pay_2f2a171bf60136: captured, amount 4534 BRL minor units, wallet, amount_refunded 0, order exists in store.",
+      "pay_8202d37f2c8da8: captured, amount 377, card, amount_refunded 0, order exists in store.",
+      "Both captured payments are linked to the same order. Their total (4534 + 377 = 4911) equals the order amount, so the customer appears to have paid the full order in two parts.",
+      "Razorpay shows no refunds on either payment, while the store shows a cancelled order with 0 refunded. Captured funds are held against a cancelled order with no recorded refund.",
+      "The reference_amount_paise of 4534 matches only pay_2f2a171bf60136, not the order total of 4911. This is a reference-data inconsistency to note.",
+      "No duplicate, amount-mismatch, or unit-error pattern applies cleanly: the two payments are different amounts that sum to the order total, and neither is a 100x slip."
+     ],
+     "root_cause": "An order cancelled in the store has 4911 BRL minor units fully captured across two payments (4534 wallet + 377 card) with no refund issued. It is unclear whether the cancellation or the payments are wrong, so a human needs to decide whether to refund the customer or reinstate the order. No existing category fits this exactly.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Human review needed: cancelled order OL-847E04C1FA has 4911 captured across pay_2f2a171bf60136 (4534) and pay_8202d37f2c8da8 (377), with no refunds. Decide whether to refund or reinstate the order. Reference amount 4534 matches only the wallet payment."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4317,
+   "output_tokens": 1260
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

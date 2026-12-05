@@ -174,6 +174,7 @@ class ReconException(_Row):
     signals: list[str]
     payment_ids: list[str] = Field(default_factory=list)
     amount_paise: int = Field(ge=0)  # reference amount, used for thresholds
+    currency: str = "INR"  # amounts are always minor units (paise for INR, centavos for BRL)
 
 
 # ----------------------------------------------------------------------------

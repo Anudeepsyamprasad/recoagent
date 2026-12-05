@@ -1,0 +1,48 @@
+{
+ "key": "d53f7624ee0e0032eb282da44fd52bdc",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:41+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQShgkKEAgUGAI4AUIIdGhpbmtpbmcSDMEB/r8zqak2WqWK2xoMmAYr5kJTFxeMkFkmIjApt1wwOTDDWxcj1T4fZOGNvJaTjq2x4z8Tl/VGeliQpP130+F3jq7Mh47+Kb8LHQoqowjd93kDfLE67Mh7XhudgVQDsRrn02O+9iqK63nkMMbBDdz1W9tBvqE8pIPCtoAAyhh7SjZvSlSfqqMEB8s9Jfb8VKkGbuRR40te7cxxIQj0BAxB6nnIydjT5E/5dmHKpmnA+Qf9ZyYkrgh6h20cHHDvwDXPZkKzTNq+DtYlHSQt39J2ikgWgZ/KPh5MVaX8p3yHyRPrV5lT7erSpK2azbgxuY7eH9ACJCePGC5RKoP6Lp+YIdLpTRAHNkrMl3cDEgFBZfd8ENhaWuDqTTYwKIoNGi9weAWX9gvCbTwSfWOXGzNKE3LN7I2laghCU2tztvXhitSsjgpWY66NvoI0Tu4e08RX2ue2tP8POUDvJYL3xlcUw8waP67rjbeKudObUj/31eJvndk9AOb9dBenJveA4s1N4lYx046aHCniWnRBsCUumr9ghEHp/Tq6IdONP4TP9qD5XLUFJdiZ4ilyuKzSqwk4w1DIrbGd4N8SQT68pxYwbpAZeSlnnfDi33AeDWQwpHo+6AxLXKf4O9Xk4Zn43d8nCgC8Ee0nX+XYly8l+2IdtjVdKEm+CMMiFGGVJelCMeAzj9KCTTtiIKqIHB31FaMIV3tUJS1LGfvHK3n5f3MTPzjfis6WkoquTfmSntmDmEflHA44lm8oGPtftYYYZuHiiscHe+b9NHabHUDibf02eZyuv7HaT+jvSkUVo5LuTg464Ow/RBtIIi9RKYLiHK1Bf1UuPE2sthFvjAzGIvwPCmvwnOLfhp76xfsMBnNgG3XTW7cu4y/TVKbrTF+9Rlxi+q3DVzrEQwZSA1YqzXsCRwdInGtOP1NBLOO5xC7R+k8VQ5BMgpMQ0WDHKllllPeoMtNVCU9Hw1TYIH29In34bp2NPZ96U4RSlYWJT3tgzOgl5arARnJr2LAwiCW7TCy4IzjiTu7eUjwiCyIRnbIV/UHeI101cw1uF7kwc80frfE0m7UP72s1z49uUKryeE6wo+yuxPLMbEu+QCLY8JMG7fgL3yrxnZcZlCMLMX2ey353FHop6Emv8SSh34ny47ikruvHoGZQaW6hKD/u3aq0btFNOKX0TqEdRKBu+Pg9ijroWCc/hKtlsBErp7KxIyfvZdL2Y5GPXSHMHuYSZmXTTsekQkpNssR6bV7palkutFTLq+7ZCrdQcOTZWFjgwgSC62ZrX7Mj640vHXduf0lLdbOcgGUTfgQA4bsHFM0laUBjJPbz/rhCyls7lzuBPh+rHNUBKqNAA9+KQT3jD1Lq5zYw10kuDgOBtNdGuaHMvsT2bqR2x/GBLTu/qoA1rRNlE8ikkJa6I5Oi0vcg6PMnEA4QPqK8yb4sB0EQeVEI8CT6/rXRJ8T4bYRH2ZMaNNu1rPS31MVIA6hFarlKF34jVW89a4sJmpOei1DC38x0Mo0YAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_016iC9Sv6Wex2rBbDZG6Hqbk",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0008",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-33711CE52C exists: amount_paise=11444, currency BRL, store_status=paid, refunded_amount_paise=0, razorpay_order_id=order_33711ce52ccf7b8d.",
+      "Payment pay_706608d38e9f95 is captured (captured=true, status=captured) on order_33711ce52ccf7b8d with amount=12107, currency BRL, amount_refunded=0, fee=0, tax=0.",
+      "Payment amount exceeds order amount by 663 (12107 - 11444). The ratio is about 1.058, not 100x, so this is not a unit slip.",
+      "Payment email matches the order customer_email. Only one related payment ID was supplied and the payment's order_id matches the store order."
+     ],
+     "root_cause": "The customer was charged 12107 minor units but the store order records 11444. The cause is not visible in the data. It could be a price or total change after order creation, or a charge that included extra amounts. The store has not been updated to match what was captured.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_706608d38e9f95",
+      "amount_paise": 663,
+      "note": "Captured 12107 vs order 11444 (BRL minor units). Difference 663. Confirm with the merchant whether the order total or the charge is correct before any refund or store correction."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4046,
+   "output_tokens": 862
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

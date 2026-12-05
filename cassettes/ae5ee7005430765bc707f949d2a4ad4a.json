@@ -1,0 +1,53 @@
+{
+ "key": "ae5ee7005430765bc707f949d2a4ad4a",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:34+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSzQcKEAgUGAI4AUIIdGhpbmtpbmcSDOeZuB0PUthcdeUamxoMOC26Z2yHBXPwVLyJIjDtW4c2mgXF38Xg8JKqRL3SXr7jGCFwQ7umyqixHPymddKggByXuDzL9/Ar8BI4uFcq6gZ6QPaAyCU7j1SoiEEVhwW8NH4v5M9Cddv5c/ObzoPC+VEX6CRF0owrLQZcJBK13EyfYRMdiS/5sF/RwA9GN5oCJz8ymG/h1lqtRMUJkM4dI6IkxVSuKKeZruTGz9FEq0p7ZzAfJ5U4WnMVlzfYEHgoDL8HFSquKzHuEYmBmubL6986ZLWrcv15U+t+S1m5mPr2BWKqex7pbf9B+yN6c5HZpAJXD4oUnxCRu/bVXooOe1u0HGBDGI8GBHQEqaULIEum3h9YnRUYlpKB0siDCvSegfQ2n64gEo9+N7gfJjAhwhHAfZ7RxPgKy3nRyQR++t0xN8wZ2oBpDlKEPLKgxe4rrKeOBJQjfjZ6IYVKkvd+OsnOj2I3ECCTbfzH6GnvlTafcJqGjqL4KQNW7U1ciXBu1Y9K1F8hYAgAldU12lcMetGVUmUpE9wlwkDxRuM85PJ7wS3wORj0Q9yjoKpuIOTATFq3eXdyWtyxBZiiQEIdqFG2z9EkNFkBx5mmQE6i6m0HeTy/e5feWSL5vjSlbmywPPpzhH+aSq+Px0e90iGEdrZoBeW5uQgzbAImkz+DUCz0S5QhBSrfhryJEhFmZWwiWqlae4sqSR6O8uT9Qa24aOsCN/Xu7kOtO4qjZI5aeZVc0a7fkxaAhBc+WfVXKAWj7wtRY6sW5Io4s2nHTzGpO+9FGT3ZB4Fmyd9rsFHifKTcHSq9LqQlXAc3pca059ZPWuBGAr213xjnuykAiyDviPfg5IjVyMqlzVIY8n5FeQIDODPceSsRAMinH18yFqvzinvaAAPUZVHXCpTEa+aYldZ68d90OUIy4Av+1MaV/61gYUOqn2/NLIXMRivUyH5WpFibuEa6wfZVCZH1BjnbN/yu0PCQV1CsSIuDPcc1lf5LXVOjiRoUcfjjzonMPRA3UewskCaQtHzM33tSl5HsrLY7Q1ZJQVcsC6VV0ekfhJ0f48ZWeztQZzY8HixXjjSEy1KszUZu9hOaKlEqkHkcKtLoQgacEH+hW4qhPhOjGEYrpvMC2PM5Tsd1PjXhAe7VOP3YRr41xXszqFRFTbFGKr1jFK63EipxqTphwQREhpj9dE7DCp8s44uV/GbJVeCGyNzb0Jo2xlyUjrhWUuDXSrgssvudRBbFVDUncNp0XsaAo4U9u7Z9YzqNGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01HQcGyorHYwJaYh1rQQxH1e",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_2287a032336bb9"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01RF1SwZXCY2TXcpdocYpSeK",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_56f69552711a16"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01MBcEyGX2v9KgrGHSzWFQb4",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-5EC8127F0E"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3453,
+   "output_tokens": 317
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

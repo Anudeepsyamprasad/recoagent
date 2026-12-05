@@ -4,6 +4,7 @@
   run        match, investigate every exception, apply the policy, fill the ledger
   queue      list money actions waiting for a human
   approve    approve (or --reject) a queued action; large amounts need --confirm-amount
+  match      run only the plain rules and count problems by type (free, no AI)
   eval       score a replayed run against ground truth and write reports/
   smoke      two tiny API calls that check your key, model and request shape (about $0.01)
 """
@@ -51,6 +52,8 @@ def run_pipeline(data_dir: Path | str, llm: LLMClient, out_root: Path | str = "r
         ledger.submit(finding, decision)
 
     run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "exceptions.json").write_text(
+        json.dumps([e.model_dump(mode="json") for e in exceptions], indent=2), encoding="utf-8")
     (run_dir / "findings.json").write_text(
         json.dumps([f.model_dump(mode="json") for f in findings], indent=2), encoding="utf-8")
     (run_dir / "decisions.json").write_text(
@@ -101,6 +104,26 @@ def _open_ledger(run: str | None, out_root: str) -> tuple[Ledger, Path]:
     run_dir = Path(run) if run else _latest_run(out_root)
     audit = AuditLog(run_dir / "audit.jsonl", run_dir.name)
     return Ledger(run_dir / "ledger.json", audit), run_dir
+
+
+def match_only(data_dir: str) -> int:
+    """Free first look at a dataset: how much the rules close, and what kinds of problems."""
+    from collections import Counter
+
+    ds = load_dataset(data_dir)
+    result = run_matcher(ds)
+    total = len(ds.orders)
+    matched = len(result.matched_order_refs)
+    print(f"Orders: {total}   matched by rules: {matched} ({matched / total:.1%})   "
+          f"exceptions: {len(result.exceptions)}")
+    if not ds.refunds_available or not ds.settlements_available:
+        missing = [n for n, ok in (("refunds", ds.refunds_available),
+                                   ("settlements", ds.settlements_available)) if not ok]
+        print(f"Not checked (no data in this dataset): {', '.join(missing)}")
+    counts = Counter(e.signals[0].split(":")[0] for e in result.exceptions)
+    for name, n in counts.most_common():
+        print(f"  {n:6d}  {name}")
+    return 0
 
 
 def smoke(model: str | None) -> int:
@@ -175,6 +198,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run", default=None)
     ap.add_argument("--out", default="runs")
 
+    mt = sub.add_parser("match", help="run only the rules; count problems by type")
+    mt.add_argument("--data", default="data/sample")
+
     sm = sub.add_parser("smoke", help="check API key, model and request shape")
     sm.add_argument("--model", default=None)
 
@@ -188,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.cmd == "smoke":
             return smoke(args.model)
+        if args.cmd == "match":
+            return match_only(args.data)
         if args.cmd == "queue":
             ledger, run_dir = _open_ledger(args.run, args.out)
             print(f"Run {run_dir.name}: {len(ledger.queued)} waiting")

@@ -1,0 +1,48 @@
+{
+ "key": "a4e9451e37c9b81c86e0f36af34a78d8",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:42+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSsAgKEAgUGAI4AUIIdGhpbmtpbmcSDHCiM66ywvJHSvnaNRoMzNqWxbvmgT40+XCAIjDouUD+H2aPU2yyhIU38QNaQnc5M5Q/aBT8K1EHdE/pL9g3jgWkWikkx2bgSLUF848qzQeemfw72nOUOfVUGstOvI4+S+st0lX9NUCB3diK0PnnNI9rZadC12hPI65/DGas8+dor7G6s1gFPPpZhDFOsf3rNollhM08BCz2yvYpuG/pen/m/DH+3AabNVNfD16s24aSJVRZDD8oNanbOe39m1CODDbgOqVC4foxCNugQMCMBCcjheSk2suR/9UpSxPZrmkfy8vytPi4kQx1V4f5zpeujL6FFFvz0YqcJUYXWqaLQ75vtFuVaE70NpMKVPYS5DAKNbiCYbJsRVunHm1I/udZsII3w6BAx2rZ5KIj74lcRTvPcnDeHQKS+wOM4Ceg/YF6TF12rx9hQU5f9X6jXW6SkipDSpQoPmOl59hXEA/0H40pqKaAizG/YR3wqn7upAzXp+ddB3ngJhXmq9VZvZ0J7+qGv+x+Qv9oU3BCNlyaYJ0fVVmud49UCqUHfVDn54y1II3yOup+SttH5c3n0Lrm6P9iJ4kfhX8q67DWriK+zEVGw0Hl014QTDVaBpZZ8K0dIdQ9qcKAMArCUkXk6tdi4o2DFBHcPp8+pONcSQLDZ3wZRVnOTyQ1YeSiayeEZmO6zUC/eVrg02fLQvZnNZaKBxPsbq2p5eVGWnUmOof8yItcsHtPajcNE1yWTPLzfP9n2hDwrhFf6i/wb56PqNghIwqpkcYNXBxpuPdJFpFBLeMpssfMFjiuoIAlC0MNcOBoa99mJ9ZRifYwfPuDGnirBtd3dTsz06ZxWDk5fsrdSCPrDzOebNNawSPMutVRtI/gJ51vqVCIBaER/mCiqXLvKt59Kt5eDkX/NxfsFKZt8mi2th13CmyNyzat5h4JYmXEHhghekiDG9p14UcE324ueDzTI9n6IE0cBMeVJVVyB/iMeNE4KyquV/sNy2uRmM/5KFA9shcs009DzBF4EuL4DR+X41NLjh+MZanxNKqJmXnwEkcGE6abNpBmg3o4Y+Wv8iDuin4GpvQuTu23LkFysfSo6unSrBnJGhARtTppObZ5FwFDZrIlF0tP+BxClM2Qgw3lhntRvH+spydcxf1X5TZ5PyNTW3zlRfq7LsTMKEXLSZVimHKv5jrHTBrMKgMrENgdqdzx7Ffl78XNJJzFhPte9UuGXDA7B+crIgFEkb2tb0OZ1/U0hmagF14E+6TrP0QvJ8YTxh5botn7T1rJb6RXzFbAAGFlTnsWEgz5Q/Ybc076eEpSlTxB71OO+0HpYvJ5O4Bd72h81KpRN5qRUyMdXJ0YGodAq8EwDwoEVFNJ2/J8kFWvQjbhlYKqsUCEA44bco+JdbievP2HGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01WwVuJKJUiBNwTiq4P4iA2h",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0017",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.5,
+     "evidence": [
+      "Store order OL-5EC8127F0E (razorpay_order_id order_5ec8127f0e7abadc) has amount_paise=3613 BRL, store_status=paid, refunded_amount_paise=0.",
+      "get_payments_for_order returns exactly 2 payments, both captured, both created_at 1528209091: pay_2287a032336bb9 amount 688 and pay_56f69552711a16 amount 3348.",
+      "Captured total is 4036 paise, which is 423 paise more than the order amount of 3613. Neither payment equals the order amount (688 is 3613-688=2925 short; 3348 is 265 short).",
+      "Because the two captures have different amounts, this is not a clean same-amount duplicate. Refunding the later payment could leave the order underpaid or overpaid, depending on which payment is the real one.",
+      "Both payments show amount_refunded=0, fee=0, tax=0, and the same email as the order. No instructions were found in the tool data."
+     ],
+     "root_cause": "Two captured card payments on one order whose amounts do not match each other or the order total (captured 4036 vs order 3613, overpaid by 423 paise). The cause could be a split or partial payment, a retry that captured a different amount, or a mis-recorded order amount. The data does not show which, so a human needs to review.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Do not refund either payment automatically. A human should confirm the intended order total and which capture is valid, then decide on a refund or amount correction."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5307,
+   "output_tokens": 870
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

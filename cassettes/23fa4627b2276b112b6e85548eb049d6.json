@@ -1,0 +1,51 @@
+{
+ "key": "23fa4627b2276b112b6e85548eb049d6",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:39+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSswcKEAgUGAI4AUIIdGhpbmtpbmcSDPRmAf0LrTn975SqNhoM84ckC8BLKTf9ZLYZIjAt47VxcPLeYptuS4DDK+628lzwn5PbV6QaV/AK/qCpuDzDSnHqi0LT+wzD8WaGA5gq0AZZ+s92tPwIyPKglY1vBNPtuymYC4DDxZa076tUYtoitnD33Jysvbt5CDqr6HbI2se8hrdn2BbYT1qyThVE1w1WHPdFjh/bcDBMoQaimSVyeaUsF3WTAarXk+Mv4w/GcVilyQzUmLh3mz/9w6wkHDHAKQaC33yeWAeD67Da/o3DOWm2R7VM42Q797ia0L7JqHurDL3bdg9VvNkYIsK3RK9WfO77EqJnJ1Lg+d3U8RlTtisOhNGMP7dizkl+pJs67+unBz2RVRYeJXZIV0i9sYb3IVvvSoJRSCIQoklIamMgTuR3mbKxkfY5MfTZo5NyPIkfgq8Z3jZYzHOPVobTzJ6pbDPiUTUbpFaAOFg5ZsM8acHljkiMLJhGmbBgnDwNfHNJBuPgkLffl6QujRuPqHValVfG2aDLDfLFwBhkHFRVhl7z/UDEQtakr1vCCnF8+IdkN88QgeISAYs9q1f3QqpHXgU3OaTusis9tRrlu7k5wqNr8vcP3ESuzL6Dl4+O8jxOFArFLfZDg/TrLVZPlGF6UpXYl+ZAYOc/JqFBkwxfCFLk/xjhoxUL924A/YBUeugSgPPdgj7AM4iYxXCWLP48xrx66dh15yFdWqBmMjzj/1wbvq1ybboUt9zRqFnqOVH99REbCYz/6fFLmlVxUiOGOUww8QrGLSTSy7mA52LZGCW7bI0qIyg7OIbqdVfft/1DqFsguUMnWUJyD3Zj10in9jm26ZNOIqbd8XyvYPr5DY+ok2cH61aD0lns4t1BWGsSkqU/jkgGplO8iorJpyXInqcJ4/9Lt6KBHhzikWRIwKeUBf6EfBa2bzqdFM8EaLn3uliP/mKGdNc7PGyeQqc8p5UMK/6ZPa2q+WXukkuyv7txpXH7jOdlpYIu/AaKmIHGhOvxNbgre8zAlC+klAu88GNYz9MB3XQYJAE+ZWoU3m9fijJyN0iSsrU7SZGgDEw7YGJ+Uk3pmfGF5W7ABSO1avL0rsukeL4hbL0tnY0iFhONcQkmG4IVs6oOsTX1X5zsbnfSfAEkv4xiZxger4PqYEBN5KI6gNPcDEgpigCzUxtbn01AdAtWhYQRH86xasbzyvZ8rwNev1jbLV3vxA4NIo+aJAK9hH57214xHRdYlhgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01L7oMZMWCndSLdQnKdqCY3b",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0025",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.3,
+     "evidence": [
+      "Store order OL-8CCBE46FFE (razorpay_order_id order_8ccbe46ffeae4720): amount_paise field = 2875, currency BRL, store_status paid, refunded_amount_paise 0.",
+      "pay_a2e78b58065147: captured, amount 1624 BRL minor units, amount_refunded 0, created_at 1496763314, order exists in store.",
+      "pay_d344223cb1d06a: captured, amount 1406 BRL minor units, amount_refunded 0, created_at 1496763314, order exists in store.",
+      "get_payments_for_order returns exactly these two captured payments and no others.",
+      "Captured total is 1624 + 1406 = 3030, which is 155 above the order amount of 2875. Neither captured payment equals the order amount.",
+      "The two payments have different amounts and identical timestamps, so this is not a clear same-charge duplicate, and the 100x unit-slip pattern does not fit (2875 is not 100x either payment).",
+      "Exception reference_amount_paise 1624 matches only pay_a2e78b58065147. The matcher signal multiple_captured_payments:2 is an observation, not a conclusion."
+     ],
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Do not refund either payment automatically. A human should confirm whether the customer was charged twice or whether the store order amount (2875) is wrong, and which payment, if any, to refund. Net over-collection vs order is 155 (3030 - 2875)."
+     },
+     "risk_level": "medium",
+     "root_cause": "Two captured Razorpay payments (1624 and 1406 BRL minor units) are linked to one store order whose amount is 2875. The captured total (3030) does not match the order amount, and the payments differ from each other, so the data does not show a clean duplicate or a single amount mismatch.",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5133,
+   "output_tokens": 936
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

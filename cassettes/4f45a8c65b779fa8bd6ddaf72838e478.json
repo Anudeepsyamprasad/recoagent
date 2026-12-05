@@ -1,0 +1,31 @@
+{
+ "key": "4f45a8c65b779fa8bd6ddaf72838e478",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:21+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSuAgKEAgUGAI4AUIIdGhpbmtpbmcSDNMIh6HQMi0EDhtZdxoMqGbgiAvlIfZ9qh85IjBkXvI2bUe71D76bsp/6VeDL4TMQnsO/qpo2Ve+TemeAph2Xv9L+AVhRL/CA4GBqFgq1QdFmweKJgX+r9ueQkaaNj0EhYh7xTS9PhIs+v4c5A9MdJm4MFGT76/z1mxTCKMpzvofaE1dC2fjEthfandx+saFZ0WL730RmZrmWxcmFsEcBzPI7gwSC8H2FQaffxH+kM48B1ioAp1xRnZSUxvCVqGrDzOKEL/H5JQ1Ib+bzex1hCOoBGD/3GV7H1oMvyxB9lXFhH8rlRlRDRuOPeNKry0CVTWxn2S0V3975BmUx/QPwAaOc1M1UllbU9iMAL2rpjkJO9IQpSBCrKWk+3OzqFHPGAGbiXDHqeooXxiBPLVpd8kK8GP5x/s8Dr7jXnXBV0ht939VwjtrtR1J8QlIhkfZbdA+vogZl/CSGi228HB1IxuJyaGoOrJUFLmUPvc89mWolDBd/lCW0ozNe1J9b6uLqd5xbDFjAQnNvcPI/Lv6SaUatGUdbzGY4ec/hHfWQ0lLlGWvWaugrZL05wkZJduZVkLaxZZZEYWrTfCUxx7RPhBlWjqofW6ZDfBTMZ432MhLU2XssUoV3H78oaWBf0J5I4H51MZgdd/vsTVWDZsC30fmX1hEDG+PCG6YHVrbLLvDvYFMcQgiT4GdwBDqvGWeLpwcqfkgtsoSssgkSZEhRnE7P/EUuSXJimodO2U4t2fj10HXD3rujgzD26cW9loblqqnlzv406HCnezH0zUXQtG4LYBnZ7g152quHXTxS0P0vodptmUvknOE2PhSi+3GiSOk2yzwbicRG7DY6Wxole+i/GMnRQrfl6eqAeFKJtdqpTJhACj7dbVAeu3h00RwMo/uRWdVy2iCvI4Pe3HaOxVfBlkXPA9YczkDCpSfp+xr247TAfe9zZ3rAwxhozZOnxMPdYuDVYIRTtDKV9dCHcfooj1DlYsbVnTZkx2/qjJhoulXiMmNiFz8r5L0WY/1YLN8ObW9JQia6cNbc9Hi13p86xrRvc9CBeVojizN97PWoLjeW4y5f49zfzi6jYmHD9HlB5WhuEvyh16r4TjY/YLJDp3aSq3cKjRYvW4DFwELyZECo0zE03FS49lV9xA5jkEgdfVPpWDNhTUCk+FJXS6uI+SkoNW42WCiQuQOB4ZCooqFyTcQPVmfnfDjyoDo5KKTR8UdH9Cc6ZRK/5RNWubUxtR+1G/ijwDXFh1k9i2bSLK9Pc+QNy9CWAzgkaFTRX1GpyFagYxGYbfaSJTgWXhihdPNnpmorOmYQ0TPAKgwcZI36CrrFjw0vnzshaaAvuvvXAP7ARJKiHTMX/hdrQXfoSSGCKjixeq4DSkyWImMZSyQuthfa5FaEftDnz+cAdIIR0YYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01BqXMCddyGsPfRAGJuB7Vki",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "razorpay_order_id": "order_7e00454e2e8b8b2e"
+    },
+    "name": "get_payments_for_order",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4071,
+   "output_tokens": 227
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

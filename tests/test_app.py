@@ -105,3 +105,43 @@ def test_missing_cassettes_show_a_friendly_error_not_a_crash(env, monkeypatch):
     at.run()
     assert not at.exception
     assert any("No recording" in e.value for e in at.error)
+
+
+# ---- real data (Olist) option ------------------------------------------------
+def needs_human_transport(request):
+    finding = {"category": "NEEDS_HUMAN", "confidence": 0.5, "evidence": ["no refund data"],
+               "root_cause": "cannot verify", "risk_level": "high",
+               "proposed_action": {"type": "NO_ACTION"}}
+    return {"content": [{"type": "tool_use", "id": "t1", "name": "submit_finding",
+                         "input": finding}],
+            "stop_reason": "tool_use", "usage": {"input_tokens": 10, "output_tokens": 5},
+            "model": request["model"]}
+
+
+@pytest.fixture
+def real_env(env, monkeypatch):
+    from data.import_olist import convert, sample
+    from tests.test_import_olist import write_raw
+
+    full = env / "olist_full"
+    convert(write_raw(env), full)
+    sample(full, env / "data" / "olist", n_exceptions=3, n_clean=1, n_split=1, seed=1)
+    llm = LLMClient(mode="record", cassette_dir=env / "cassettes", model="claude-haiku-5-5",
+                    transport=needs_human_transport)
+    run_pipeline(env / "data" / "olist", llm, env / "rec2", run_id="rec2")
+    (env / "reports" / "real_data.md").write_text("# Real data report\n", encoding="utf-8")
+    return env
+
+
+def test_real_data_option_opens_on_haiku_with_reais_and_the_review_report(real_env):
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.run()
+    assert "Real data: Olist orders (Brazil)" in at.selectbox(key="dataset").options
+    at.selectbox(key="dataset").select("olist").run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.selectbox(key="model::olist").value == "claude-haiku-5-5"
+    assert any("Real data" in i.value for i in at.info)
+    run = at.session_state["run::olist::claude-haiku-5-5"]
+    assert len(run["exceptions"]) == 3
+    assert any("Real data report" in m.value for m in at.markdown)
+    assert any("R$" in m.value for m in at.markdown)  # reference amount shown in reais

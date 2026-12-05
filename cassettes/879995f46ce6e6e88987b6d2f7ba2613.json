@@ -1,0 +1,41 @@
+{
+ "key": "879995f46ce6e6e88987b6d2f7ba2613",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:02:46+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSpwkKEAgUGAI4AUIIdGhpbmtpbmcSDHkaOE0cCmZs3EYAEhoMLLqGS2Tgh/lX/+s8IjDoto34NEb/Vf2FQFJx6vxGf5QmaW+6/U9SSniHvAfpGd15qvkKsVovMp/+eqaK/usqxAjziFTQQJwuwPBDmFNPKCa0F1OnJl/OEbHV3KTTY5L8ds36IlFWgIYV7mTn8M/GBkzbbBjh6f9ODryCs8WTmsyfWNcFA5Re4WEvbVxDd+gk4g4R4DtqYWWVfP7Vl7zndE8QEpUYlHUg6ixVpqB91yGsOxIaXq9tMGZ+NyBz5/qLktajY43ybdoN07/kh1nnxbIimyJOtWxj+YD05hffpaLaVikUptVin/iVhnS0r4DXPlqqJ0zVPOBFhb4KiFgq7vWHEo89fLbg3b7RPUu5/tnIxwgbUqsPKGfs2nwIA4F8V/khfikhgDFDUdzizlRK0ixoWciKGyevlcSW0r1Uv5Xp/bOEuAB1ROhGwHWFCFlPuDPeSFQNpCCPMzLrWs4PY4d52iaKOnpywGrsUV8USblKAguNJXJGH0TWHzvDYN3R1o3AljIgAkQMkepSSqWVqBuqjUlOJWm1L1EPzhuDgG4BrwtKy2AQviuF8eRQQZ0t045/WckFfrWGB5ghYJVJDQYVSrtRFvTJhn5z3l0xLicELja13aQ7EP6E8xSjWGa5yCbgz62TVv7Pz6+VuXi7ClUMGyozscr83Qc2/E/s22fYyEeB2tsaJnYF1gpz+G/p72p2PmR6xaGqTdCpuHv1RZDnHNLusgv1bthLG5JUcbK2D1Pu/F59VY6bypEWNhgzKfcjEGsTrQyhV3Y7YUEP8O64o6gqgkqJUfhseKz5lFAAvzxJwWX6aWH007I8+EKHzuba6TdFot7ffiqJmiFlLBMdczhagqveZAGj59EDTiJo1Q+57ENvf4H0nEhcyMVuYVlGQ5rSLMOaToUNCcJZ91Z7Bg44MJ1NglgoXh1P21kI8XVUwpJ4Doqoc2ruKlY44PH8lEiIxfovBa/Z+FPZzd11w9PpyflBJ3RvzF1FjJDyngDfyUNNaF0Uh493t7RHC1IZP7x5oUdS/GnOrU2dxMc017glL7BmQozw2rQQvPczthISNpt3XvVimys4/Xix8dGXdEVNsb5qrX6onfvaVCI2WW1fR97IzK1tsivSMJN4iJJ4NojW3FuouIvtWiu2GEa+EoF77PpiSxe62V/4XCRwB+2FnqgcCQn2Vd47je7kIybppWInCPflfZpEpyXdkLjm0CRy8OiGrZzxAqWGuTBlld8HTCBpJYbWZZNZDed80RdCYNaBtlD2sB/zYrlCvnI7btcTft2SMmtqm/156FTl6EyUVUZYf8+FeEM2lgebJlHaYgr5DMiG6KOIzKgrcN7ylbWgZrHG1IuWtuWeP1HG/kLcAabRx4vL6V6/lRmGFC5S+eHS05XqCBu+Ju4pxQ22fxdOC2bbkkCN9zCJtqmNRR5l/zFG0u1dLevNHl2ZytAm5tj9Ph8k7ElyY7E1NUFt8h5U/+mK27Kh0VrTP60cATPQ6X4gfDNl7vSRU/Ufih7xSuhSzTm+cx3upWv7A373ptkYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01GcSKBTUVQRhC4oVSG3ZY43",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0043",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.4,
+     "evidence": [
+      "Store order OL-E003D94282 (razorpay_order_id order_e003d94282e5f1e4): amount_paise 11632, currency BRL, store_status paid, refunded_amount_paise 0.",
+      "pay_4c2347165187f6: captured, amount 7579 BRL, card, fee 0, tax 0, amount_refunded 0, created_at 1494451347.",
+      "pay_c3428fbe85a96d: captured, amount 4927 BRL, card, fee 0, tax 0, amount_refunded 0, created_at 1494451347.",
+      "Captured total is 12506, which is 874 more than the order amount of 11632. Both payments have the same created_at, so there is no clear later payment to refund. The 7579 figure also equals the exception reference_amount, not the order amount."
+     ],
+     "root_cause": "Two captured payments exist on the same Razorpay order, but they do not look like a simple duplicate. The amounts differ (7579 and 4927), their sum exceeds the store order amount by 874, and their timestamps are identical, so the later payment cannot be identified. The evidence is contradictory, so a human should decide which capture is valid, whether the store amount is wrong, and what to refund, if anything.</parameter>\n<parameter name=\"proposed_action\">{\"type\": \"NO_ACTION\", \"note\": \"Do not refund either payment automatically. Human review needed to confirm which captured payment is valid, why the captured total (12506) exceeds the store amount (11632) by 874, and whether the store amount or the second capture is wrong.\"}",
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 7831,
+   "output_tokens": 846
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

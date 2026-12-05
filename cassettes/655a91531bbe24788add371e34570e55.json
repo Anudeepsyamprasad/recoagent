@@ -1,0 +1,42 @@
+{
+ "key": "655a91531bbe24788add371e34570e55",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:00+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSjwcKEAgUGAI4AUIIdGhpbmtpbmcSDDhr3Y6x/XIh0kaeURoMlEPE9jHhIBPPtWl/IjDz4TwLppm18q9oS/r3YihbzgemlaziFgjjm+dGT1d2Sf8NCbK54r4tCylvpbcIWgoqrAZ2nxtuUL7Y/RzGyQReHEzV6iBJl9s/+hIzh3wNfzy1EwkHC5X5SVuw9yUvDUnQcZcHmcJnowYhELtMvo4YztkGF3D66J7t6odoowF145F0otpbqDtj06MfPmWYRQhIex+swVpWDAAj5ZbE1ADbS5XWEszrZy2QhtzpTDQeeS4Zr749+bGqQyX6kOvTMXi/qbPiUwx8G0xwb1gxxxhcIII4GuKFsz4+oSznWKe1qokd7hYC2mjYEmpxTe7R2m5XjLd+ai1f/VQcf3bp/rh8V7/wsKHELYJJDWdGjB6or2ogNJUoOhohEn2WN+JnUoxmDxPrWsWQTmsPw7aOFLR/fBFx68x8CYNcGso8nfsCrZ+Mc5wiBAT5K3hDkDPlbPWDSpND3f73HWrimMdtjEUtzKi6yjR9QUbamQrBckaRYMMMA7YuLCnQDK12VyPIJ7mNAGiSJl/7o+oGNADucMy9NH0IMrH72W9at45ImQ/pJYzMVnUCK4fK73VF4XpXoE3uVA3+S71Q1Y0gNUasRmpljH7UYbiP2ifpw9/V9gUuz2cW4YLWsglf0arvrOSGHdXwo6qI6akFWjUT1e85mWuY50jWPrrRdZw3sWsCdsnJFK7eUzyf/KLgmAmiG3ufEk+H+gdEuVhnS9fEyyNH4huWfJIDqOyzWGLmkDf4YobON63IQoGud4BTX21srRawkrAm+dfcsxmDgeRec0Ny8O4QRbs1xAPIMu3R7AoZNgliQgSxbbHlVJEKj6klRFpx6Tw9wh51KvNIeyDg1qSoiJucsCor0HIlDNyzP1fDF2Cgq46Xfp4v1FEG65mQpR+5d4ALgZ1Vy3IPsrGCkJ7m7zP/iSVHOHc17aw5krKTBRFPxEPsgoDonYEAhUOrR/+MFAInbCXIbZ+wAk2ZWdgrJtO79uzuK5tIodkmYnDvJTEjiQvtm0nlQTOL4osw6Phs+Y1c/oEhWjCMaJbs9NH9t8/SFrPpE9PuhgYRq1n5/u6NkMBRE00dcjcaoFzZF/svPPKc+66PqeMIMl9ws4v0y/vUuTByOO41RK3TV/63NQlF9A5YSTtLZJz44AlrbgHm8xgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01CihCuJov9YdoxpF8DPhF6f",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-06D7E8A85F"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_0111G1bGuDGESV1mjMMvELVF",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_b5bb8b5bb9009b"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3452,
+   "output_tokens": 248
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

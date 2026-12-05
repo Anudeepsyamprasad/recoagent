@@ -1,0 +1,49 @@
+{
+ "key": "59928277c67b0a0120715c81ddbb9eeb",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:04+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01N28yjb18du5wUjQVB58ucT",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0020",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.5,
+     "evidence": [
+      "Store order OL-66B04218FE (razorpay_order_id order_66b04218fe3a0af6): amount_paise=4469, currency=BRL, store_status=paid, refunded_amount_paise=0.",
+      "Payment pay_908b21d1f6f880: status=captured, captured=true, amount=4624, currency=BRL, fee=0, tax=0, amount_refunded=0, order_id=order_66b04218fe3a0af6, email matches the store order.",
+      "Difference between captured and order amount: 4624 - 4469 = 155 paise. Not a 100x unit slip (4469 x 100 != 4624), so UNIT_ERROR does not fit.",
+      "Contradiction: get_payments_for_order(order_66b04218fe3a0af6) returned count=0, yet get_payment shows that payment pointing at the same Razorpay order. The order-level listing and the payment record disagree.",
+      "Cause of the 155-paise difference is not visible in the data (no notes, no refunds, no fee or tax on the payment). Cannot determine whether the store amount is wrong or the customer was overcharged."
+     ],
+     "root_cause": "Captured payment amount (4624) differs from the store order amount (4469) by 155 paise, and the order-payment linkage is inconsistent between the order-level listing (0 payments) and the payment record (linked to the order). Cannot tell from the available data whether this is a store amount error or a real overcharge, so a human should review.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Hold for human review. Verify the order total against the source cart/invoice and check why get_payments_for_order does not list pay_908b21d1f6f880. Do not change the store amount or refund until resolved."
+     },
+     "risk_level": "low",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4198,
+   "output_tokens": 1178
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

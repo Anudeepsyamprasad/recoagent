@@ -1,0 +1,42 @@
+{
+ "key": "9200df8d2a6add150dbbc52027c1cdf2",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:47+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01BWuDNw4b4ywtmqwpS5RatS",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0009",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-3B773756D8 (razorpay_order_id order_3b773756d8fc59a7) has amount_paise=16717, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Only one payment exists for that Razorpay order: pay_afe83195da18ac, status=captured, amount=18896, currency BRL, amount_refunded=0, email matches the store order.",
+      "Difference is 18896 - 16717 = 2179 paise. Ratio is about 1.13, not 100x, so this is not a unit slip (UNIT_ERROR ruled out).",
+      "No duplicate captured payments and no uncaptured authorization for this order."
+     ],
+     "root_cause": "The customer was charged 18896 but the store order records 16717. The cause is not visible in the data. It may be a price or amount change between order creation and payment, or a store-side recording error. Needs confirmation against the order's line items or the payment's origin.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_afe83195da18ac",
+      "amount_paise": 2179,
+      "note": "Confirm whether the store amount (16717) or the captured amount (18896) is correct; the 2179 difference is unexplained. Do not refund or change the store record until confirmed."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4442,
+   "output_tokens": 618
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

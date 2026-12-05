@@ -1,0 +1,53 @@
+{
+ "key": "f98f1b020e9e36b66c6e4864c9eaf8c2",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:11+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS6AYKEAgUGAI4AUIIdGhpbmtpbmcSDCvPSvo9iNM9RvJ/KRoMKE9E/v7OlTZN+pdMIjDBUSlyS5bdtaUTRK6R7UTK04oIiWsBxzTELzoOfmiunpvw2KGcBzR+bWZQeq9habIqhQakJIQgCJROHRiZNFWZcJ4LzllF6m7oaIuyUMFtGh4OCFnS19M7LC9tvpslwYboWa6An/GN12hPvjrRO4iiP3st6aABcNi8gjdHTNN5pCyDrazTuodp//VCEo/okHP6uz6eC4uBebUZCKyxfuE3g9tFesHceKYz+WmfRmBv0nKL+RX3I5EAMJ4Ii+S3Azi4hZn9ZV5w3WQL86goVD95B3oMLqgf2+TEWTbiaeyPF65qrt65MXLERMiJm6N5je8XkmWNv+I1IQFNCr9dg0ZsdftKSN0zrAlF2GgFLnJFD7nkUcz68d/umAYzUqNrf7qkUHpR7g0RLgf/l0ALc0wLp4BgLI0yrNJZKnrRZ/zahgxOx2wl1JbFQCqeNI1O1vd5OPuv+iqNRb9/izFXP85ff+v/WpleGPnopuTaRLarfsLXeJh0bLQeFL7HoM4OkKGR1xGdw3AoFed39ZK4LvsEvFQ0+JEYbDW4TNKWxpZFMiQUTny4Nn7MyBsXJb+ZgLk0/YBT+Uorga3maRvCf8rwNJYGgPfa3R26wN4idzd50GSU6zSk14IZU0RZN9OQwdhlYSWzeaXrmIJFw5Zkb/XVbWsA6pAWlxzjH+At9s5lwXoPdko10gl6nfbyJ0hd9xzSdGnHBJCUEC4tqpHdaDHF28OXvla+P6P5KV0Hq5PZOhXEWMEXW6L15woT8DtLX1KdTSFkWlIe+rt3UMcB88OQUp7CvrUe/KXH4HOieeXfwWlWwX2N+oDibK0Pguou7EIC6EcAcDmLnUgK0zDS6+B60YrQUUPvMc1TDeCRYr6Q6j1sqEPq3vULhb/LIDgbym2Y25Nx7gGsVgTHbTzrA3cofhg60E9ao1I9IEQS3ADzp7dUhuij1odTGJf4JTL9nlSOPZaR+hxYt0ISgNkxkAi61XutjMdQaYc6zEF7QHvNFJO0VK++r2RUyDwd8eZB/DCVf6R4rUveua9qkVraFayMH0rxkWi6KB7oSDZm6p9CKmMQ6GaWiWLWlk9IB++mbxk9MPFAny0asBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01Ybv8gy1xkUVajkxZErMitT",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_20ae5522954683"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01VXtqK7B9wNMVM7ogEMUTVD",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_7e3d685b58ba06"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_014zhTRKRirMBCZzdzTgFMMy",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-AF9F47D85C"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3455,
+   "output_tokens": 278
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

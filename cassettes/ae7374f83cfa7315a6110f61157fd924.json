@@ -1,0 +1,49 @@
+{
+ "key": "ae7374f83cfa7315a6110f61157fd924",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:59+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQStgkKEAgUGAI4AUIIdGhpbmtpbmcSDC7V6R+LG0HVowfE5BoMNbbPomcyhmNfJHMUIjDJBGRVC9Aajpjns1kOp82Nus9ECwpgraYUiOAuRDCpYCu0hgXuLRCK5qEgfkAbbeQq0wiPZn3lR2HhqLjPoDaDfMIYDogvy9wiwnV0Azi5u6WoO2dcVFI38OMOvp7T2RgNgisauckIiFTdrrEhw7cjBDSWvwOBq786ugH8xxs1nUJRY7O7W7MVrQPx+RcuxdUgo6QYFNthfLXNq1ghF0kNQDI98CCJN1ZA1/6x59RmjW0xG0ldB/1B1lgQaw4dy3cafe01Da0Qa0hEzXh3IzRVx8z5co2AchRez6+2kzhm7BZn9AbQAoNoxiJRj1rcoAyUtHHfbVcOWQKJNJvv59sa2OqDcIrIFyNiMEovl94CAg5FGINz882IlXNo+h+tn0iz9T1l2dacrUYiNWs4CItXERpd88e2Nzf/xMl5Toina6y5F0tpX9hKP8B+jd03zpYlijsQA7C8gcuj4ua59Tsq6rutJYbj2V3oot+CNJTCRFtFcDwQYM304lLpUTOnllii/Mmv6woTxQ9BEtzFgJEAHzTJNXIDIMlltjDQFjDp0wYbz8bUVVKNltRY1kKV9XITiOYHuygZw2bJsCLJItIRmT+1h61BmOYRWC4ZZYYR2GFunyJk01cSpUrhydPktdOaqVti5ZoO9+1bwvNDya31xUYoWSeD90WYrhob3taDmfh4l/OoUS1wDG03Vq1dSjAhO0IzdY7e6Ih1+wEveX/KYx3zBFf9pmoWkLctiJ6ioJF3zO7DNMX3/RsRo/9hSliry6F3aYffuqVrbzJNFj0M1Uld3H1idgsb4W3POIq5tJfg4IqLOBSc2WDLoCHzr/HOvBAVyIUpMIE11ZYtBLG21n8bjucMAXcw9wQJSm9RdAs0E4MDLJRUSP+nI15d/ZHrG3pxSd6mAdqeMcXMp5++Y5558sJfQYMUuwTdJShRBPwUtBB29P8fhsJPRggoTmpUXmQMnTuVpjVbI8SYPiYSnaTu/fv5oUzUHmmueDUqXs78WnVBUoFe65HW+a+1AqzU7rhRilNj59U2zSLl46ETIXGPPGygqi7QP1ZKIEMc4tC9A3NuYxHH5C6VskingOgf4oWcNVfKHND18BUwbOZ1AnRjIZBtBfwPQO2YNhBEbwejnLAyrHd/zMEvbqMBxYZ7bkWvbk+DzuhmmtCftTkYtPkmlqaOKu2rWjEQTjgWTs4JzVJB1h8J4hZWfKfrQ9QUiKgR05jsn6bMUS4timcDttvPtMBZ4Y9kF09og+umWElSV/w1RzxdF+uPuG4D7i4aptYx5phZ7MCUFHtRTyFj+pbfg3M4x1pvCg5iG66c4JHZZ5K5PHARK9ncD1cCrHhXFjhI7NQuW0ww2yWyk3r8/KW8hMFmpksnP2g6R1fj/19YtdrQOxSCXLz0Gy+VMaA9VitWEjHwiKmLbFP9PV/YJz5w4S1VQ2mK7ZhVE+JFXbB+SP2a9EmIoKToPqe27j+wqBYzqDYZuUCIefeIb9GTFHG9seduipnrjpO692YIyie0nV8Kfj4lc797aXhp/jUdxL+RqLcYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01UyfJxukQs9Za4PgiLMYfPQ",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0011",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-3FA397654F (razorpay_order_id order_3fa397654fcf223b) has amount_paise=8609, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_fb37f4adbbad15 is linked to order_3fa397654fcf223b, status=captured, captured=true, amount=9005, currency BRL, amount_refunded=0, fee=0, tax=0.",
+      "Captured amount minus order amount = 9005 - 8609 = 396 (minor units). 9005 is not 100x 8609, so this is not a unit slip.",
+      "Only one payment is linked in the case (related_payment_ids lists pay_fb37f4adbbad15); the email matches on both sides.",
+      "Currency is BRL on both the order and the payment, so no cross-currency conversion explains the gap."
+     ],
+     "root_cause": "The customer was charged 9005 minor units but the store order records 8609. The 396 difference is not explained by fee, tax, refund, or a unit error. Likely a price or amount recorded inconsistently between store and payment, needs confirmation of the intended order total.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_fb37f4adbbad15",
+      "amount_paise": 396,
+      "note": "Confirm the intended order total (store 8609 vs captured 9005, difference 396 BRL minor units) before any store amount correction or customer adjustment."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4040,
+   "output_tokens": 914
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

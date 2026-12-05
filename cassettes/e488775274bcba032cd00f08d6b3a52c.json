@@ -1,0 +1,53 @@
+{
+ "key": "e488775274bcba032cd00f08d6b3a52c",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:07+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS9AUKEAgUGAI4AUIIdGhpbmtpbmcSDKtR/6Dr9l9W0MAZXRoMLPR9rDhsQaET20eKIjBxD4kn/x+3Osm1Lt5bAlmR5/ONed8c8rgU/+//8KoJIKV72SjxkOZhaF+OOh8oLmsqkQVT8bot3G3rcaVVu9JC3rcln2pw4cM1yTufa3+gZir1QTI2TDtxML2n1ZrnYfGuaLzLlqAGJgf1d46gxnfQ0U74rorM46Pl72VGDWTopuOcvMuL9R7y/dGSgnaezQJt8RF4GUZKnBD9OKtO2FtVMCB4Q8uW4Gel2NA5UyT1kAFDxgfY5zClOdE0FB9HR0EpXkjjSjxtbgUzZRfO4g8cO9B1A5hnpTisa1Keg7ohgLbQ9vLyOQ6UZat51x6CbKHHbYNEFTN5lCZB77GnzFEC1ufa3Xbbz5SBAWdhfPBuj6tyOhRaSs+HfomzvW7rIPDOL1g+Dpn68ZW7w7oYzfGT+naZZNGGVC/5qENT+cQFnYUSMFTEitCRYKVCsnl/kS8eJn3zJEubTyzLoB8vQ0UElnaAAHuFsJtvbmREuOFvdASOP+bXXw4lNLZuXmY3ycsmi7xpuB8sQBBSSDWGYWoTIN8KkDHEgdVO8QKG8w0zVbffY7gjh/ESPCDxxJtS/cuGLalFx539o+JUhgXQDxIZKrqCvdChsr1dJ8l3xtU5eB1U2FEjVJQVbdHyahnP/hzm9Me+2FYg6iLJJVhCpuo5rd9ZNb8A+nNvRIz+gz4WEU9HZThxZK8fxY97y6tDPD8/y/faetzNUw2F/aA6vIY5aefzP3mtpwbsNfJdvJM3n9V6TWiOrziE6AZzZf4jqENHp1rorZNTCNBfIWKVG0sYDja6V9oK7azUw77iajNPjD0OvpDD+JcbrYxuimb+6p/2hktCv6wFmauYvNj28kXnBKWCoyvm9WbL8JWWsnwDtlX4jtbIAJ4tRgDEcXts6MPRpyT0ep/64JXzIFPCaq/S2fzfyDveJrB0v1hCJmiOe3NDQyUYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_014mFqVLpGMgRx8sR8GJyTmi",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-F1C86B9191"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01K6oxoeyQsG8btqTGTP4Ubo",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_4ada80d1d0aa94"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01LzGaaxNDZsYpGsnQcaHnFj",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_bcc6ae81bf9744"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3460,
+   "output_tokens": 241
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

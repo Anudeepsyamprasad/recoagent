@@ -1,0 +1,49 @@
+{
+ "key": "d9efb7c63c9c691eb39153b2d71ed471",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:26+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSpAkKEAgUGAI4AUIIdGhpbmtpbmcSDJTzzuO2PPClwHm5qhoMrzz4gFpKGB5juTS2IjBQwpoCnjnRL/sDgjDrvKTnl/bcCWBJxHD5AHfVuPNKA2QUrO5xLxdZ8qttI5vLhMEqwQjfBXYe3nIs+IwCfY9R43aQF4XcFBb7ctewdeDa7fh3c6cjNx7+SapJIy9AH3wQjYYL9M81f+OgCJeQ//D0nPMk27Qlj6F9jQfYH1djuWhzJrK2s5BTrNrIra3cLfJZwS5puynPPo2RoV7sic/pjprKEENpuFNXCFw0D/tMpdJ4UKS7n11xvSfx4BlOkpwahmlOOfpDGz7ZT9mp8Y5zFndNhmE6NHmqf66S9/zL3oS8BKCLAHG2XrThJsP8MJaQlyLPMeMaWhrPCVfUIKC9sw4jARMJfJcKqPfVAwZeR10yxUkhLCYd1Yt+YtBPKOENG+XvYLH5leBeyQgfs49goirUE1/6bwkX+ActSVUdGbz5pkdmpxYibq15LUcxBcKTtouYwwa64IW4PpEuB1rYiPe0Jt8MDwFs27v7j//0jsWS/XFY+2+OZujVqwteVNpgsh9DwCqIU9wfbrWVOD+1P7vUliu/TTHS+sJHIZsYDIoMSQ/I+IixvXDWE9ZXiiizL6UMsKUyd5stukCDauCjdJ+/UBtq5WBM3WC27MHey4btyHTX3LplnPG4IWakGW2jr3I1HPFROAk+VD7omfXlNfQxWx5tSJ0BHiPgr0Vrz+LYZ4eteclOLc1RGpfcQ2snMOQIoB4Rn0lqsoQoEl48nWjZAEG1+EP1DPRKLmo1807SdGgqpvq2kRmpY0TUfjazDp+mC9gsQQ7fWe+YGJcvwYWltV+FVkxT2ry9NaFKXN7H8x0lYEb+fTeMi0HCivKXJujUgSEfwWbCzuLFTAWZdjGgB1FxjqPjARBIbX4OGIBo3x9TM7Wl+ND44gSaeZViaXT5uetgbp7vSF0AWdozm53TX5LAz8Ue2ug8eFJRG/QItHBwEj25h0+Oa6huVUDVP6BKrv1QxWmBIHi/bw75YFn3aj+EoWfnnpa/d2uDh8Lg4IVnOJlC1hiTn9Njbzuki2J9Dd1Y0Eki0IdVnGrRVk0vdDnY4y8eH53AhqRKZ6vRN+rh6SOPJTNMmv7B+vh7QyPOXUAG+kNGyZoxlbZLsQOLvVBV2LqrGVq7D09M6IVFm5euL/hdKqN088xW5+6TJlB820XoeaO3eCyYmvKoKLAedesyzP0dPKmMfuV5RUWKlbL/xJuWxsgX6QuOedAwv+nvZZzTjLegKL78/ZvgdML16SXcxp6WCz1FES8rgXidiW4QAY7dScPDhZyXQMQEMRVzYeWQeZVEbecPiUbJtvifaFpNpbZ7po/6VChQF4kGqrClQoEWXvxTV0pC7dAVNnma7Pbo81fz/pbueX7AZfRGPMbonEmmb8bN/gpDSRcom5f2upMJK230byAntmzC3NSIoQLWqoAeCG8sEsoSrfVI2MgTJMGzDOSjo3F6xJeH4kUAsWpaUorE42RgeSapyjE95eW4FsIogfBN/TVzRJsM3VNGIwO7ojFMyGueb7k2duAYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01KhDAGtPay7JoMRcKYXBZ4A",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0015",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.6,
+     "evidence": [
+      "Store order OL-5AF817DCC7 (razorpay_order_id order_5af817dcc7682f13): amount_paise=4409, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay lists exactly 2 payments for order_5af817dcc7682f13, both captured, neither refunded: pay_6f13f1b27e7f67 (amount 1158, card) and pay_ddc45a389a789c (amount 3384, wallet).",
+      "Both payments share the same email and created_at (1516792585). Captured total is 4542 paise, which is 133 paise more than the order amount of 4409.",
+      "Neither captured payment equals the order amount on its own, so this is not a clean duplicate of one charge and not a single-payment amount mismatch. The 1158 and 3384 split does not match any simple unit or fee pattern.",
+      "Rule signal multiple_captured_payments:2 is consistent with the data, but the amounts do not support an automatic REFUND_DUPLICATE decision."
+     ],
+     "root_cause": "Order is recorded as paid for 4409 paise, but two different captured payments totaling 4542 paise exist against the same Razorpay order. The cause is unclear from the data: it could be a split or partial payment, an overcharge, or a duplicate with a different amount. A human needs to check the order history and the customer's intent before any refund or amount correction.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Hold for human review. Do not refund either payment until it is clear whether the 133 paise excess and the second payment are intended."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4915,
+   "output_tokens": 944
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

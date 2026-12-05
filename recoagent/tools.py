@@ -158,10 +158,16 @@ class ToolBox:
         return {"count": len(hits), "orders": out}
 
     def _get_refunds(self, payment_id: str) -> dict:
+        if not self.ds.refunds_available:
+            return {"count": None, "refunds": [],
+                    "note": "this dataset has no refund data, so refunds cannot be checked"}
         refunds = self.ds.refunds_by_payment.get(payment_id, [])
         return {"count": len(refunds), "refunds": [r.model_dump(mode="json") for r in refunds]}
 
     def _get_settlement(self, payment_id: str) -> dict:
+        if not self.ds.settlements_available:
+            return {"settled": None,
+                    "reason": "this dataset has no settlement data, so payouts cannot be checked"}
         row = self.ds.settlement_by_payment.get(payment_id)
         if row:
             return {"settled": True, "settlement": row.model_dump(mode="json")}

@@ -1,0 +1,43 @@
+{
+ "key": "61542eca2923ee480170cf136f15b7a4",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:24+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01QsRZA2kyRBKvJvqNWhcjTr",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0023",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-7E00454E2E: amount_paise=5838, currency=BRL, store_status=paid, refunded_amount_paise=0, razorpay_order_id=order_7e00454e2e8b8b2e.",
+      "Razorpay payment pay_3ceed30b3efdd5 on that order: amount=6527, currency=BRL, status=captured, amount_refunded=0, fee=0, tax=0.",
+      "get_payments_for_order returns exactly one payment (count=1), so there is no duplicate capture.",
+      "Difference is 6527 - 5838 = 689 paise. Ratio is not 100x, so this is not a unit slip.",
+      "Rule signal amount_differs:order=5838,paid=6527 is consistent with the tool data."
+     ],
+     "root_cause": "The captured payment is 689 paise higher than the store order amount. The cause is not determined from the data. Possible causes include a price or freight change after checkout or a store-side amount error, but this needs confirmation.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_3ceed30b3efdd5",
+      "amount_paise": 689,
+      "note": "Confirm with the customer or the order source whether the correct order total is 5838 or 6527 BRL minor units. Do not refund or change the store amount until confirmed."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4476,
+   "output_tokens": 634
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

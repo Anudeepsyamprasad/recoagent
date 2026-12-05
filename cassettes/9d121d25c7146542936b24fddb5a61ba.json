@@ -1,0 +1,40 @@
+{
+ "key": "9d121d25c7146542936b24fddb5a61ba",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:27+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSygkKEAgUGAI4AUIIdGhpbmtpbmcSDJ+9IKznRWETC7Bl7RoMEZa21qfNz6xfciTiIjDxa9pL5dNr/naH9lGj3CoAb1nBHBwLuy7fy4AnT793WMlEDKNuBZ6+xvGUWJGhTa0q5whJe89I0mxNT4KYi5CW6uya/cUB+GtF0oLSZLysuoiOufaBBvnZ78qX8s3n3mlceMfql3AxIXKq8xhsULh8Ybgg9Y7Z0jlgGeE0M/6fPWqe0456BJaWhE+Pk9eyLIhws6gsF7HFiyDCfuH9jad3QhvoBnkpq4GGW8flQkPEsx7MhBwhsr4YbHasl6wTD3jStkSURgvJC0pP0b9dG69/jzvxebuF3zbO1s8HLWevFcOSAJ+FD6XT0FhQRgr7GjPRVKt5wSRLWYhAGiWrDoOhv5xrW92adZ49um4hZrxS9qiDlzRj5CRuQSq+hvtxjc1XAOguJ/FCY9CAiTbhF8MKVhOhMnVcdJyWI6ZjrCG5Tdn53/fABypjx+/21rTjuWA0eNdVQEx/RP6oEMJ8el5JpPaB0dx3eBZoycAKmXUBnU3OkgVVvZHBGY8CyCQzGBPhF4BYPfR4vvackvCCY4eb17p6BHdpSdyFDX8Bj3oEEFiKBEds+3Dzt2dV/CVBPxwmDHl4wfBe+4JqzJ0w4SIjQhlIvVs6TqvLEMKYaDinbjfUuz0f5X+iIeJhJXFnoAkbQrbl5q3qBlkRZxB7YY+hNsqKHO4KoiLCYV5ufhfep3Jz3jPg1fxk/VisbX68Y66CIbjiUA7jGdZmOvxQp0VRtC6lAejd+C2ksXYyRE2vte3knsaMeHCw7jSKZaHP/87Vj5mBqWC57y0N6DnZJ8TOuuZIQHFxlx38QUYRNl2wqdkC9+kHg5sQbM6EBNRIWeR40WVyJS3AocXFFcE1vZmhom+b3P6n1tPEV/C/1Dp1Kyv3IRku4AKgB36dyRLQJPPBKPelxxsaDO8uRAoarXyfSgNFUttBUXmbDvipbEjVUgXVopzff9QMuC35uBhwCvlFxqwYSmdYibiaIrXI4EtBvP37S12u+4h/jzIRw990jupbLsGIhe1RqRxSDiao4DfpG+EWxDIfE2uh5h+btt+KAg4Z4GFZ3+7Q+ldqYpc8MNSoXqmRFBkhQrf5y/XeiiOgFIPoyARsC+j2T3G/EWP1WBqCyb7k9PdpeYPqCnKcngS3L8KypduRxILAawr1bVXjbIq0INGKayPa2tSj4kwplENehWkSbB4i+2PnXLGqrbbn3LD8G3+WzBOZK/OLDHilBeXqarZc/QEN/R3/GuCZxrTbohEoU1g6bQ72S9PLzrhkksLLJakAtkB1XfgjPLzQ0HHxWzIqMIhXG1ChsJL1gZnMmPDKPCD7qmSxXXLNPpoMNvKj0yDHuZmWrUNldRRs1VLc9dyYyKHW9jq4gD9V3k5lkOoWBBhCTK8+AhRq6uutihboUe7LgDArwL5sTKKN0Ev+o4ZlnyHMgRtsg9XKUdfGt/+Ckprtd7dn4Q928jBSyqaGhHKp4Kt4ffpMaGoAWVfghyehP0/rgeqSL33sFAAKglf9J5zJtqqv9ModG402ZVBjb/oeKNyoSGOq8bV/+l7yA4m89I8SHIC8H+quYB7gtew/kXT0yRgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01RshTQRy6TfraexmzDWEVHk",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0006",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.5,
+     "evidence": "search_payments by email returned only these two payments; search_orders by email returned only this one order. No other order explains the 1090 payment. No refunds recorded on either payment.",
+     "root_cause": "Two captured payments on one order whose amounts neither match the order nor each other in a way that fits DUPLICATE_PAYMENT or AMOUNT_MISMATCH cleanly. Sum exceeds order by 36 paise. Needs a human to decide whether the 1090 payment is a second charge to refund or a partial/split payment. Also note the BRL currency on the store order and Razorpay payments should be verified against the merchant's INR account setup.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund either payment automatically. Human review needed: confirm intended amount for order OL-2240D9349C (9459 vs captured 8405 + 1090 = 9495) and whether pay_a12b9b19556fb6 (1090) should be refunded."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5360,
+   "output_tokens": 1081
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

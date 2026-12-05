@@ -1,0 +1,40 @@
+{
+  "source": "Source: Olist, Brazilian E-Commerce Public Dataset (kaggle.com/datasets/olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0. Converted to RecoAgent's format; emails replaced with anonymous ids.",
+  "full_dataset": {
+    "orders": 98666,
+    "payments": 103050,
+    "matched": 97897,
+    "exceptions": 769,
+    "matched_split_payments": 2903,
+    "exceptions_by_type": {
+      "amount_differs": 284,
+      "captured_payment_but_store_status_is_cancelled": 467,
+      "multiple_captured_payments": 17,
+      "no_captured_payment": 1
+    }
+  },
+  "sample": {
+    "seed": 1,
+    "orders": 200,
+    "payments": 256,
+    "exceptions": 50,
+    "clean_orders": 150,
+    "clean_split_payments": 30,
+    "exceptions_by_type": {
+      "amount_differs": 17,
+      "captured_payment_but_store_status_is_cancelled": 16,
+      "multiple_captured_payments": 16,
+      "no_captured_payment": 1
+    }
+  },
+  "conversion": {
+    "source": "Source: Olist, Brazilian E-Commerce Public Dataset (kaggle.com/datasets/olistbr/brazilian-ecommerce), CC BY-NC-SA 4.0. Converted to RecoAgent's format; emails replaced with anonymous ids.",
+    "raw_orders": 99441,
+    "raw_payments": 103886,
+    "orders_written": 98666,
+    "orders_skipped_no_items": 775,
+    "payments_written": 103050,
+    "payments_skipped_order_has_no_items": 830,
+    "payments_skipped_zero_or_undefined": 6
+  }
+}

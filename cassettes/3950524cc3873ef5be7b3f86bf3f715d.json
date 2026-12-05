@@ -1,0 +1,50 @@
+{
+ "key": "3950524cc3873ef5be7b3f86bf3f715d",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:25+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQS8wUKEAgUGAI4AUIIdGhpbmtpbmcSDPyLqnjpBYb+wifsmRoMkaF35UDoQbyQsfuKIjBlhUlssqBd9uOFnfu5gxLFpHEJ3NWRn7d2ndjImpC5CcKVH92UoYKW+jM4htN1CeEqkAUOyILnEtAeBQIkkHxOjZQGw2wSK+5XFTFYwVj2KGKbVBKkRMkBg61oCoKvnQOesv3qiYu1EsaK1y2uz02GRX2dDeTol6Z7/bsmsJV9d+/3hkTpFpFxUB18DKv7bEReNyioVgv4PDlnlP/ldiZMF+cBkdpC3Pl5kYzOAAm/R/q8V1EoF2izf1DO1ECheLvyBdIYhrCtbnYBBlN8vbDbB9ErY3VfxYASqtaNz+CimYEcWNmejUJLcJ8YKCIDZKrsu8dod/nyofWKUq0ZEarUOlB2zAzaXx8sx15H1UL2H1bhAg6f7G1nv7fxSoQLtqQxpcU4ktqGhPdqPy2j78ANwmUWNqEzyDwFYVR5QxFwOGSUETWLvwqllCEfiO9s2n/DQPauZ7o9t/IHLVlkzDItioyotbwTzlyOoAgVW4AVmUaOdUOPabGlcNpyRN4YyxpccfA/+6ixm5g2O7ZZN9VPBZ5f11HjhPNN+2yBIyG5BRCCj7vlpVCtX15Eoe0eIaQhK7cSuRcwFrOo4i4j0oPVfGvbfesGr2YWZ0PBDRECIU/Toi2SyD9WKzhhke+4fWL0sCa0XwDAPBzhngxDl6hz1V3v0uMeeD+AcIuaBLFn9n484cq4F5EqDk39e0JwHq2Uruecv8BLWMulRnTcAQFJORpiN4c4AA165fzQ1RpHqPrgJWhHBfvskdj/Tv1/fe6oosfxJUF06obDXohpG0rRTf9yYaZ4dZN05eHh83b9xt/dXTIKoOHpUT+jMG5LbabeipETcgasVP3xbvqFQGR1IkICedot5J5bzoF2rXLBhxbMIGmCvyaGe6AbrZw9lFA0KdE9nCxux4Nvif4eaZCD8k4p2jzkJYXynjhiNPxjdIMw/hgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01EZ3gcfKoj9myfRVSqnBhFx",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0048",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.7,
+     "evidence": [
+      "Store order OL-F63CD97F8F (razorpay_order_id order_f63cd97f8f1db2eb) has store_status=cancelled, amount_paise=8373, currency BRL, refunded_amount_paise=0.",
+      "Razorpay payment pay_2d4410f7e87993 is status=captured, captured=true, amount=8373, currency BRL, amount_refunded=0, fee=0, tax=0, email matches the store order.",
+      "get_payments_for_order returns exactly one payment (pay_2d4410f7e87993) for this Razorpay order, so there is no duplicate capture.",
+      "Amounts and currency match between store and Razorpay, so this is not an amount mismatch or unit error.",
+      "get_refunds returned no refund data (the dataset reports refunds cannot be checked), so I cannot confirm whether a refund was issued outside the store.",
+      "The rule signal (captured payment on a cancelled order) does not map to any automatic category; the cancelled order has money held with no recorded refund, which needs a human decision (refund the customer or reinstate the order)."
+     ],
+     "root_cause": "A payment of 8373 BRL minor units was captured for an order that the store has since marked cancelled, and no refund is recorded on either side. The store cancellation and the captured payment are inconsistent, and the refund status cannot be verified with the available tools.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Route to a human to decide whether to refund pay_2d4410f7e87993 (8373) or reinstate order OL-F63CD97F8F. Verify refund status directly in the Razorpay dashboard first, since refund data was not available here."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4720,
+   "output_tokens": 813
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

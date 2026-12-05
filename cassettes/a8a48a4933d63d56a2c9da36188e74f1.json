@@ -1,0 +1,49 @@
+{
+ "key": "a8a48a4933d63d56a2c9da36188e74f1",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:18+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDEHltMJOCJgngAGWhBoM+dHlaukGIk+vLkH4IjCIkapG4ApT3u6zFZAArNRGgfrhD6wvEIiJ4sHWcrIXtF+lfbgPI3ITP6qK6OgffNIqngVzJ7qsLRVPUTj14VB49BXDkrih3vmfuigHpNkiRSY1eMtZQ0QvNO+oPw+B/ZVH7rVqc5qrc9jgFZrZySMihnCxDZKMDQ898COnhdwfOZFQXWQ8GXlfj0GpWLVRl0mbw0fiRqmxX0i1Dh4/c/c+sHa50DkaRW7wtaT33LEYjyN0xvpZ+0aGJelvhgbJ3JBEABuXMDerbOljwSNIUdy+THvU6vTTnV0FtH2xcW6it8KpN3Qm66CBSji7KWXyqJ7HBl4+iNfc2QOjOIpYnOPp+riv2BUP9ulnF7LEyyTjBew0D+JVbsmlPdP/1IGAkXguPImji/JwXRpbf8Lw0rXp43tUUmjZv6zl2ZqCsYKrhWQPTo5Vg2LvAhUz2Q2uAiJK1EXBT00AyA4eolkplY7IkIChjm2Qvbj7bQsCEFrg6+pvVLr/97+aqM4CfnpRSLDWFmWEWWuCiRHEuHoQO9ulml+FtUv4g9DEi78EGmKaXMCs4fNPtVQChYgqq9XHlhYC9nh1czUl2sMFdROyskYVKBdi7PDIzPvTTAhPSmjksHTK6/FePc30UWIoPcX9JB2L8CMeEswTPvI9+URI0UAUSDHDwcS9pqTjeZ+4ZwVyfNCMPisXF8vSH8auTQIy4DARNhPZnjmXN56yMjt2aH4X1rDHCpyFl2wnrsLNcM0GIMV3tmG5nDzvBBVOfkFSjxSnuvRBcW0gvpASaCTptvke+M9Nu8vs8vUBXtiU/EUyioNJvjO0wxRCCRXA+nVPel6bsIqCM0dc4dh9l000LnITtGemHK2U8n1HrtShcvPU8V6IeGcEtRxcSWvG1LOCL5Aema5dysdbTvQNo8gHdWw2OhIZcoFCl6u60yvhes8DNWaHHYeZEOs2QNiBYkVelMD9GAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01EtY56qzqGtNobjcdHRRJFY",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0031",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.3,
+     "evidence": [
+      "Store order OL-AF9F47D85C (razorpay_order_id order_af9f47d85cb6d071) has amount_paise=4703, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Two captured payments exist on that Razorpay order: pay_20ae5522954683 amount=849 BRL and pay_7e3d685b58ba06 amount=3891 BRL, both captured, fee 0, tax 0, amount_refunded 0, same email and created_at 1523054116.",
+      "The two payments are not duplicates of the same charge: amounts differ (849 vs 3891). Their sum is 4740, which does not equal the order amount 4703 (difference 37). Neither payment alone matches 4703.",
+      "The matcher's multiple_captured_payments:2 signal is accurate, but the amounts are contradictory to a simple duplicate-refund conclusion, and the 37-paise gap is unexplained. The reference amount 849 matches only the first payment.",
+      "No refunds were recorded on either payment, so there is no unrecorded-refund explanation. No unit-slip pattern (4703 is not 1/100 of either payment)."
+     ],
+     "root_cause": "Unresolved: one order has two captured payments whose amounts (849 and 3891, total 4740) do not reconcile with the store order amount (4703). Cannot determine from read-only data whether this is a split payment, a duplicate, or a pricing/amount error. A human should review the order contents and the customer's intent before any refund or amount change.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Do not refund either payment automatically. Human review needed to decide whether pay_7e3d685b58ba06 (3891) is a duplicate, or whether the store amount (4703) is wrong, or whether payments were split."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5015,
+   "output_tokens": 873
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

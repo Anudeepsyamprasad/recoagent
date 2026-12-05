@@ -1,0 +1,43 @@
+{
+ "key": "49506fac3367afc25e814ae1f21338c2",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:58:30+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_018tRxdhtWEdGMziAoaPuDmq",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0006",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.5,
+     "evidence": [
+      "Order OL-2240D9349C: amount_paise 9459, currency BRL, store_status paid, refunded_amount_paise 0.",
+      "pay_5038309aa34b61: captured, amount 8405, method wallet, refunded 0.",
+      "pay_a12b9b19556fb6: captured, amount 1090, method card, refunded 0.",
+      "Both payments link to order_2240d9349c55949c. Captured sum is 9495, which is 36 paise above the order amount of 9459.",
+      "The two payments have different amounts and methods, so this is not a clean duplicate charge of one amount. Neither payment alone equals 9459.",
+      "search_payments by email returned only these two payments. search_orders by email returned only this order. No other order explains the 1090 payment.",
+      "Currency is BRL on the store order and both Razorpay payments. This should be checked against the merchant's account setup."
+     ],
+     "root_cause": "Two captured payments on one order, with amounts that match neither the order total nor each other as a clean duplicate. The captured sum exceeds the order by 36 paise. This needs a human to decide whether the 1090 payment is a second charge to refund or a split payment, and whether the order amount is wrong.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund automatically. Human review needed: confirm the intended amount for OL-2240D9349C (9459 vs captured 8405 + 1090 = 9495) and whether pay_a12b9b19556fb6 (1090) should be refunded."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 6142,
+   "output_tokens": 689
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

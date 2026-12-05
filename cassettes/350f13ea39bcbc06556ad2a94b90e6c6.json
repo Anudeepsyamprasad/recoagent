@@ -1,0 +1,42 @@
+{
+ "key": "350f13ea39bcbc06556ad2a94b90e6c6",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:21+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSuAkKEAgUGAI4AUIIdGhpbmtpbmcSDEeCmj08RqJNxnlbTxoMaECEJgxIPof9fwUUIjDHwboqTK8vtxHZsMEX3ZQBcQM1rMmfBtbzr72lW/Q/0kFooPwUhAqyRF0zlE373Dgq1QjBluqEig0kyXWXh3QEQ5htFBAjGH5Klz1Khr2sj26VJZK9YZiX+E6bHFT1urTSOPCq2M5zU7UmYxkCAmsJqg/iC/Bgm/y7Jo0EtME6aovp24XvKArxdOz5I0H8pOJwe6bcJElNXU6z+uqntSj7gbflGPQYYmffwE2MwfwQYqlLdC0Zpr0WiMAlkNTl6LWz5vciE20nyd6iF3zu7UxEbURM6mGfwnfTMO2YKdzzazflyOl4RFxFXKQgyfjCmkhe+HsmfcvIXrVVcgxVhUKZo2HcCvo6e1Kba7Nh/d/QvhwPsIs/sm5ov1LFi4qFZRp1N+h4eDvDMJX+H4iwpj20MSn8XE5PdCCqpslJrPF8WaSQGG9IG71gqwyr2p8bZCWzYmnoG0Ru+kkbaBPmPlFIQB4pyV/k0y9LWLfnhFzQe/W5IvTq4k5kwQUVCD83vM8ENEXzE9mCfn/Grd4J0B7euucAb4cJWJKZHpQ7/RhK/NGbM2wrRdJfwe9aCwmSBIvIgciF7ndV0TWzDj0KQ5hVA4paaOY+hLwFOnmhv6OjXAakf5NjMOPD0NJUWUbvr0qEtwu7rHeP1EwFx3WETL9PyVAMxAMVUYT9CDs7xAXXUt9bW6KKDBGOcfXBZCfhT+fsoXcOERnZrjtJnG9zReyTB8t5i7RWdohM8TM0e5wav4ilA7Tm5rrHul4cA9lF26XfMI9YWwWsGq9FsecKENPjyeeA+pqTjZ+GVlI3olYfYf4qC1XplFFrPelSuNDQK+ReJKMI9oUL34cyPldzPpm8D9KiW0a6znBTDPJRzzhH1su653gFeNn7FdPnkjHYtsxMp/l01+ScPIBxzIQ8YsLrNTGzqpA2k6k+nSuWA1Qp9ILcB4T2ap95qELLcByA9TpakdP/thMvSS6dfhLMj9A/XyYrUJXQ5RobEa0AT3LxL7IWj7BZTbGZuMquGbo7ES32X8yJ7qr0uV+1sIEsSkLEFAe/Vs14WuP3GhWEuGt34+m/P3adS0ynHGnyG16rcqshJTZh17XNGWWmpl5mx1wcZ4YuXQw5UZ5behuLz3Qe8UqWpwjSkHJNd8BfrUdbBz/o1kx1wxf4aUfvsWHl+ilw9v3/zsgYzuYdM9frSJGMl6+HLmU2LuaeAXA7gCW4vpNRZU6NZMwXdxyqtXaw7oy82eYvI94BmwzScWg4fZmOBEM5UG9UTPE/0Qk3Zqq8kPf8CO/XvHkir+sDKjLiRB4pxCIvsXAlHDSPmGV1xj5BluZiRVivIpeqRbOGlb3TO1LyroEl997qJ01KJdodZLK/rtKWL6oI1LRP42iNjXkykdK6ks5Jn0fSnjw10sJel5w3cC8iXWqehsxkXZDgyHf2QQGl7BobLzZoMYXNZl1UKa827GZSVJKmYBamE9PAFjlBifXXnkoFI41p/Uc2SIHUfH9EelLTrfHYhSmBdJjK59tp0RsjVQuNxAmvgbSo/Z/FBoXEIQ/BbBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01H4VYCywoyeejDZeYuFp66U",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "razorpay_order_id": "order_f63cd97f8f1db2eb"
+    },
+    "name": "get_payments_for_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01RVboNpAygTfVXRDYoJx6jk",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_2d4410f7e87993"
+    },
+    "name": "get_refunds",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4088,
+   "output_tokens": 338
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

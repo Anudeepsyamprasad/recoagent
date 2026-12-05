@@ -1,0 +1,41 @@
+{
+ "key": "4d3859ff83061499cd471db885df38ee",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:15+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01GwcCeNmn9dxHZmodBR6Jfy",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0047",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.6,
+     "evidence": "Both payments share the same email as the order and the same created_at (1522356446). The pattern looks like a split tender or a partial/overpayment, and the cause cannot be determined from the data available. The matcher's multiple_captured_payments:2 signal is accurate, but DUPLICATE_PAYMENT does not fit because the amounts do not duplicate the order.",
+     "root_cause": "Two captured payments totaling 5760 against a 5580 order, with neither payment equal to the order amount. Likely a split-tender or overpayment that needs human review, not a plain duplicate. No refund or store change should be made automatically.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Human review needed: confirm with the customer or payment processor whether the 180 excess (5760 captured vs 5580 order) is a split tender or overpayment, then decide whether to refund one payment. Do not auto-refund the later payment pay_bcc6ae81bf9744 (4195), since that would underpay the order."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4990,
+   "output_tokens": 1189
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

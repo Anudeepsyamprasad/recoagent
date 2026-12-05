@@ -1,0 +1,31 @@
+{
+ "key": "697630317bcf568e577d5234e90355af",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T14:59:47+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_016pZ2YW4Pc77hhYjMrModDm",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "razorpay_order_id": "order_6508f1528c3648c8"
+    },
+    "name": "get_payments_for_order",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4317,
+   "output_tokens": 456
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

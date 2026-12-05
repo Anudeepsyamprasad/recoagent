@@ -1,0 +1,49 @@
+{
+ "key": "68d414476e4ccc2fce2c0b91e92617c1",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:58+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSxwcKEAgUGAI4AUIIdGhpbmtpbmcSDD18z1CmCTBhpRvJjxoMZpeQLpJarogfo11/IjB+wdGePysxVNjk52nvqBGtTvvFlGz2E1nax3C+52sOwU3onl9YZ6h2ZWAy4PVUOB4q5AbycVMZ01zCPzqoL47yJ0I50OMrUkV/za6pNHEP5Q246hf460UjQmpuZwFRDzhEyWPBTwXc6apv11YVyrl/DHGzYWpSqiPdYkLb8WpfxUnqdDQcGzrjWjdtimlOK8gaoondy3Cz/XayG1m8GGu7N96MZFa3i5XSYSqx6IpJApDnPjuPoqaRqWFaoKkm9YPvNopRJG/DVgD5pHMeBxk8Y4pqtlHhD4mjFSkGGhlf7ahEcp6y0dklfkX4zvpTz+AQBU85skRrS8n7KQW+6e/OJxoUyotM0qQHbYoWyOGcJ8FgHaFStjOiWGUd3o1+v8sV0OrDpAqeEdP4UAttaDqINaTfYrbMvcC7TIHmzbZagk3H/EvQ+K4dkCVCojgpXJM7BK21Wmd+W4qfyKZP1vqJn64CHlL/0UMZaxjcgw+1rZzrmpOrDvv2KkiBuWYOO2pKwZcna8uH++Th0r11x6iNAxYQmWSEFINnEjKBoHJTRz4mg4siYC4Gmoqqw2qyDK/dUN2lGqhEf/bhNmsFffgZAgu93aefZBciDxq9Vs92vJiiP23A4LZuO+my39WgBmuYd0aE7B5RF3Uhea2k/mb1S6O7iS1EoaympxuysDPpNY/wR2z86qfdB6nJxaF1inRUdBWiqjlPh8J5B4oFjzOdaRnWYtEBx2wqiG7qWT18bRW19iYG5ORmENThZVmQtjW93lxUbNC0qjLKKaGgfH58otizHJxWOM/5KPbxPoPMd5QLALIm6z7b60NDr90VYq0YpSkYce8NoqkQ0ebU/d0HlDBAVXlGt4qDgrGfOTJGA8X52n1D/lYjqZYKsYJKTKyeR5WowpktvIGxWp8+B9n/8HXo7PKg2+DExcOmDv0AIx2Hnt+JYcAErG0V8rpBxZ/MXl9DaJtmZb6vbeyd2dNGsAWqd0UVVfMkhgoq6FuPw1dhw4W2vw0zvF3HbxJQC2wTVq1lALoT3796pUJVNkQDGLyThUBLkX5zllAq+6PP+7S3dCvlQtrGE7JuCBc0FNF5g2L4Cg5pS6ckuQmYMutAmX9QhcsboRO2AEeuKmnTnSf9P+GBU4UEiajXs2srGX4jYsgNeX05/oLP/JmChdlp6sHWBHu0CX+7jHW9ivAo1uQ8iE6L3bNfV76VpSp8c9vShPrK1+RzGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01ThKqmsYoGjUwE4Md7CctSd",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0028",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.7,
+     "evidence": [
+      "Store order OL-964BC1B427 (razorpay_order_id order_964bc1b427d6a485) has store_status=cancelled, amount_paise=16570, currency BRL, refunded_amount_paise=0.",
+      "Razorpay payment pay_213c092fcf25cf is status=captured, captured=true, amount=16570 BRL minor units, amount_refunded=0, fee=0, tax=0, linked to the same order_id and the same customer email.",
+      "Amounts match exactly, so this is not an AMOUNT_MISMATCH or UNIT_ERROR. The store does not say paid, so it is not MISSING_PAYMENT. No refund exists in Razorpay (empty list), so UNRECORDED_REFUND does not apply.",
+      "get_refunds returned no refund data at all (count null, note says refunds cannot be checked), so refund status cannot be confirmed from the data available.",
+      "Core conflict: a customer payment was captured for an order the store has cancelled, with no refund recorded on either side. The correct resolution (refund the customer or reinstate the order) is a business decision."
+     ],
+     "root_cause": "A captured payment exists for an order that the store has marked cancelled, with no refund on either system. The cancellation likely happened without a refund being issued, but the data cannot confirm whether a refund was made outside Razorpay or what the intended outcome is.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": "pay_213c092fcf25cf",
+      "amount_paise": 16570,
+      "note": "Route to a human to decide whether to refund pay_213c092fcf25cf (16570 BRL minor units) or reinstate order OL-964BC1B427. Do not change the store status automatically."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4290,
+   "output_tokens": 902
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

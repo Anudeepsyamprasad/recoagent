@@ -1,0 +1,49 @@
+{
+ "key": "1af0531a2689ea222436fe8948c30819",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:03:33+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSxxAKEAgUGAI4AUIIdGhpbmtpbmcSDBjAxiL11YfXe9wULxoMd5hGiz8Wcsep9XnKIjDA0vV5m4pEFRhDQLlQBIMaFRMftJk0C7hwUAbB0xP0H8R3Vyn8+Y346o4NUAlrWPQq5A8GI9Qi1QgAQ8gk0C67g+IC3oyGaRFl7lDdss/Auhj1L6XTFmBfIa6Ov6xpHKi+y5KITChjlxSECDDeDGfwzg2EtWnCMPWw6K9L2UpERutcUQO53+/klJmlAjk4nEiMXNW1T0FLBml183ox6+8DkuuQbPPdv5lI06y7tvVQBB7MT762wTDB4qnHchg0iWLUv2quZOUKTTndmLuufIRYKWFFS1vXjSfpTx6S5cTQFiXxBHQ08JgmRoaNJSZ61bPWm0jT0m+Xytq6xOjktZf9C8/FxjzLOuz8a6fapMuV7FTwN8f8VNY8+v3XGobGgUJO1BjlW02T3tbpvuvmLO1zjKqP6W80lZ/XtojdDfSpLLjlW6J9DxX9PtE3BWfRbG1m8pIifZ8M2MPJQeGN7rmw+/aKGZ9LK9VgdiTHg7pwVSVvpTsW0IMeBRVA30Xrz1qclmEu7xsU2Iy28/DDztnAdevxDTOQjoPJg5gzy4b8cKM8D5s5KZyPM9ONY/rdTG8qo64TCPeUKunvANV7GbdG31P5AGufYvj81mvDvHgI0JCT8Kru+32w3yHco639pFZVwiDFHUJymvu5hrCCn4Y+NFaeVWf5zva8gkpStVmXi94IxcmSeq8e8qRPeM+ZNpwnpINWuJNxuWprTVjxVReoFYRy/i30OKodRTL5zl+VM6Joi1asxO4FSMRka/7c2AwyjFwi4QKsi8SuhlNtBQMC7n8D0q//D4P+C/2Z/1HDLJhj0YVb78ti3Xj2njp3/P1JZDw2xji5VA/CJBUcYFX5I6zTkCefUcCNALTP6XCE6VwW61/I6ja+ZapEXJrh1KgYMtn8vWlIpuZ9fZqaHGwQE3KG1eZGcSuI/R4UEcJKO3EIabPwGGFQ8Z6Q6DrhZM6doSKZPvfRHc4KJC1VrvpHkCdR9JInt9KIq9S6iLJiuU1ywuZZ0lOWJSJDO3tePNKA69HFpLiAKBYMMURhH4RbA3hvf16o8kOyUgGMCqKr59W6ILKepUT5qXN3dAgxyro8KQ9EZ4mvLUxNbToEMUCPA4fTJ7dyIIc5BgmIBlNnwOLHXG+tP5ZeKnUgSCLcbeAeBs8fOSciaXA9LqUfffpiCLVFWoGgqx6R89jyOvBkRSUwYAtmbuwsqLbI84ZiivL85gPE+8BtrDIlUVq3tAXpac7FfWRAqVDsV5zbGVSouj6jiQT+he7s5K0jqQHPUPZy4Rgg7MPRgp0h5X3joeW2HIvu+htCIepWdWUjU+izTPb29DWRD3JlozJvG8Td7Fn7RCCvKfk1z1w/w++6inVfdmQe3ryv3rp3RXuLUvKeZEyQMk9854iZvZjaRlaV0OsM6avLTdM9mhloudBRt7OFfBhpAx71QFJEIYGoGaGR42/7kzzEaQAJG7UE+PlrL4r37AYwkYKwjpeXGpn+z85x1TicOCD4H7Iv/AByR/KPBpyncmslP+LtiryAqw600t6XEc59iLIatsvHDsQNlafUexarbwajrVp/h4dnW8g6V4PQkzbpXaXMU70lk3+3Iy9uylKjcVF4NRQME36rnfqoQJQ0A21wtAyuDuM3ZcrjPtm53HridXeUkEetwVtYAvBp14Fo8e35ZHbFl6d9guDYXWTuMxj071EzTWjPoj1qY9upPTGegfrZ2DyJDCSsqGDH4QKIuFdekxd80o1lNTK+q4GS/2unM8i1HTv3OedX2Z0PKcJ0uHsteYsFyChk/B9wXWGQtnCYaq77qMQEuUh7TStnchJ/74wL2JUIxp4t4Z113zFvHiW6nlSmIM/fOhtxAjyO02vf88ZvXb0S3CrJq18Lnhnhxtf0MW9VJAR1uOtkjBAA7h2puAZnGFuJ5cClXKPuOlSrN86+ezjdMEfSoRkanhcNQHI/T+mtfowrUIVNvXZZdGID73WrFDhZS5f9t1KLiBhHKm439vtzxE4XERbVqKnP8DJT50TiFCUGuj0KgR23axXCGzzEBeIxawBAZetRDAyaLwQlCq22PtiIUQzdQmDqIQwaT7G2ZtdsODPXFuiKOWr4r8hgE0mJG91jA5J/Km0AsDDEzUxibnx0s7xydrAMu97tKn5KcsDb0x69IA65xxnwgn78M99DB2uKPevD6sz7f9b7ma20AZp37gEtGHY5VbntWb4+Oi9ZgdYyw7FBeGXJ3C9JoACTRfWDmEbzX6afj8579MyjCtv1vIC6xvppCPSMRzPz5TImii1EkW/EaD+ibgxyaEhREh/w+G+VXOJiDZhusy5MDbbV5Bv4OdIMSwK0lLO6+42dCSpAvk0sMHLZI+FsYFJtwA3cipHgAhe1hhbKKktIVUe2wWcuKaPzd7dnmFx0ahJughfWDAt07NRagU/iucG1UK43Onv65fAOd87HYJEWXscOfGfs+XyzF5pR9gzy4pkdF8ZiR3LfleL4BMLrHKsA1NH9pJUKDQhE1PmgGWHkxv0WwbXjmTTljL4QsuNggbIVmw0mwSUD2Yd/07Vif/xdIfA0Bv3n93YitGEv62AEsTWVIoWuaVvx3whtBBOqVRx1MKwrZJdd4eflVvmtzBW5cR0baJya/6sU4gAI8u88TnXNe9VHc3QwGVuJafLRv/fVQJXTLQQoH2/9AplVQ4VACM3Jc0+XxDrqbXogGojtDTkzM1KU8Dz4PefCA9uSJaHqEup8bjk0GxOoSebwGoqsWIpB3rkqBfQWGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_01GEYy2rvuuyptCgFxJkTK9p",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0049",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.6,
+     "evidence": [
+      "Store order OL-FB265B2DC5 (razorpay order_fb265b2dc558a564): store_status=cancelled, amount_paise=13112, currency=BRL, refunded_amount_paise=0.",
+      "pay_19eea0aa44ceaa: status=captured, amount=2252, method=wallet, amount_refunded=0, created_at=1507667715.",
+      "pay_4c7ffe3d1f5c06: status=captured, amount=10860, method=card, amount_refunded=0, created_at=1507667715.",
+      "The two captured payments sum to 13112, exactly the order amount (2252 + 10860 = 13112). They are different amounts, so this looks like a split payment on a cancelled order rather than a same-amount duplicate. Both have identical created_at timestamps, so there is no reliable 'later' payment to refund.",
+      "Reference amount in the exception (2252) matches only one of the two payments; the order amount (13112) is not equal to either payment alone.",
+      "Currency is BRL, which is not the INR/paise context of this store; the currency should be confirmed with a human."
+     ],
+     "root_cause": "A cancelled store order has two captured Razorpay payments totaling the full order amount, with no refunds recorded. It is unclear whether the customer should be refunded in full, in part, or whether the order should be reinstated. The DUPLICATE_PAYMENT pattern does not fit cleanly because the amounts differ and the timestamps are identical, so a human must decide which payment (if any) to refund.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "payment_id": null,
+      "amount_paise": null,
+      "note": "Escalate to a human: cancelled order with 2 captured payments (pay_19eea0aa44ceaa 2252 and pay_4c7ffe3d1f5c06 10860) summing to 13112 with 0 refunded. Decide whether to refund both, refund one, or reinstate the order. Confirm BRL currency."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4333,
+   "output_tokens": 1376
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "key": "ffa46146857d699ce3ea920a65a8bcef",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:56+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01U4TuLviTBPjBVAtaD83jWC",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0037",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.85,
+     "evidence": [
+      "Store order OL-C6F6CBB3C8 (razorpay_order_id order_c6f6cbb3c8455932): amount_paise=11333, currency=BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_0e41aef75a1470: status=captured, amount=10434, currency=BRL, amount_refunded=0, fee=0, tax=0, order exists in store.",
+      "get_payments_for_order returns exactly one payment (pay_0e41aef75a1470), so no second payment explains the gap.",
+      "Difference is 11333 - 10434 = 899 paise. Ratio is not 100x, so this is not a unit slip.",
+      "Order and payment currencies match (BRL)."
+     ],
+     "root_cause": "The store order records 11333 paise but the only captured payment is 10434 paise, a 899-paise shortfall. No refund, second payment, or unit error explains it. The cause is not determinable from the data alone, so the amount needs confirmation against the customer's order and the payment gateway record.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_0e41aef75a1470",
+      "amount_paise": 899,
+      "note": "Confirm the correct order total. Captured 10434 vs store 11333, difference 899 paise. No refunds or additional payments found."
+     },
+     "risk_level": "medium"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4429,
+   "output_tokens": 642
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "key": "edbfd781c54aa4a743d9b9cfc4cb8a5d",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:00:32+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "CAQSrAYKEAgUGAI4AUIIdGhpbmtpbmcSDJQDtgxJAf7pv3uN3RoMPKpjK8kM/VkmnW6zIjBKeDFVd5tooNKCskYyXKGhrRJAPQ6erR7PX7kHEIflNmf5V5dfZNpiLZK7WEzDqY8qyQVGeE3kd4Bsz7LZDCyIF2udS+V76cWY6h/XHoYxVMD9CZhCwrgf2ADUxQdW/hMncZIZZom9KG35L/O24XQ9S3QwxmnRyh2h283p/nmI9No2rVNUxS0P3EvNf8h3IaabnvmLWExYkllDjGSyNRcKWyH8N7mL6Tbtlr5o57F7q/6m49ouSQ1FLdYVREBWnlyPAXpIECYIK3hPCcpP5WsNWAWfrT32QYQzHlVluO9cPCaWolJbBD6X52mjVivkQd0jsuYuZU7N6cWzaIDX3KTyxDyo4isc3m26lpCrwIp922HCtvabLHM0S8CxkBvN0r2LfQ2W5aeeiCWTKxOHEEf8vM/C+dcvPD1uSRDlz08N715GWT6IdXeHt7ibhFonl+csZGJ+bO7e8fOHOq12da5WLl34RnmvpTnYAeMan+cIxFzIN2p6PliD7VRfb5BP/tJcYqQ2sylTULhjJPUan9L9rpar/xjThb2AKT8Xk/GCc9LI/F1cTLNfp5EoK1kzFUjnHy7602kAed1/n/XtO2hMjlV8xUjTK8ry2cvn8SBPVSewtnlMCz/tLHyKxRL/QYJh2kzbW0vI4n+bgrGFDiQ0GuJO6a6AqQWmQMTuckonSCcKN5i86u1idXIogfHyOPN286TxaWZIRd0IoYdvoeP7juAMOZz+k0Z/TvEKbjRKVvMZ2Y6fJh/iaRKeWo4Gh+MAHrghS7R2oWI2tJUswpTly8K/K5KqOqtRrjXTVNI1aNT/NTPjlvr2eqoUyOj5Gn2p12nBgaryQP7TjtCRnQRZ52ej3Ord0AwPP2Y9qNJ5lvly/PG423Q+Wyk/Y9zwb+EJAXRibN9TP9fZRhADSIAOFyFbGZ9Nu0DjvZPYZwfrtazxJKQJAM37TyXNxMrb+8R9lR5yU4nV+khCjOJ90uduqXhAHaFtp92qldiXqHb0qvuPTqw3u7xhcKkH3hgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_014m1gT4aMQEgqCbuA2JTbfE",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "order_ref": "OL-8CCBE46FFE"
+    },
+    "name": "get_order",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_01F9eK5kuAXSVF4rX9TRHi1T",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_a2e78b58065147"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   },
+   {
+    "id": "toolu_015kWtcXMqZ3VU4Ydo8onDFq",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "payment_id": "pay_d344223cb1d06a"
+    },
+    "name": "get_payment",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 3457,
+   "output_tokens": 265
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

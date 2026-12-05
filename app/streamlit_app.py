@@ -37,13 +37,28 @@ ROUTE_LABEL = {
 }
 
 
-def rupees(paise: int | None) -> str:
-    return "n/a" if paise is None else f"₹{paise / 100:,.2f}"
+SYMBOL = {"INR": "₹", "BRL": "R$"}
+LABELS = {"sample": "Synthetic: seed 42 (development)",
+          "heldout": "Synthetic: seed 7 (held out)",
+          "olist": "Real data: Olist orders (Brazil)"}
+CURRENCY = "INR"  # set from the loaded dataset below
+
+
+def money(minor: int | None) -> str:
+    """Integer minor units (paise or centavos) shown in the dataset's own currency."""
+    if minor is None:
+        return "n/a"
+    return f"{SYMBOL.get(CURRENCY, CURRENCY + ' ')}{minor / 100:,.2f}"
+
+
+def is_real(name: str) -> bool:
+    """Real data has no answer key (ground_truth.json); synthetic data always has one."""
+    return not (DATA_ROOT / name / "ground_truth.json").exists()
 
 
 def datasets() -> list[str]:
-    return sorted(p.parent.name for p in DATA_ROOT.glob("*/orders.csv")
-                  if (p.parent / "ground_truth.json").exists())
+    names = [p.parent.name for p in DATA_ROOT.glob("*/orders.csv")]
+    return sorted(names, key=lambda n: (is_real(n), n != "sample", n))  # synthetic first
 
 
 st.set_page_config(page_title="RecoAgent", page_icon="🧾", layout="wide")
@@ -60,12 +75,17 @@ if not available:
 with st.sidebar:
     st.header("Run")
     dataset = st.selectbox("Dataset", available, key="dataset",
-                           help="sample = seed 42 (development). heldout = seed 7 (never tuned on).")
-    model = st.selectbox("Recorded model", list(config.PRICES_PER_MTOK), key="model")
+                           format_func=lambda n: LABELS.get(n, n),
+                           help="Seed 42 is for development, seed 7 was never tuned on, and "
+                                "Olist is real marketplace data with no answer key.")
+    models = list(config.PRICES_PER_MTOK)
+    # The real-data run was recorded on Haiku, so open that dataset on Haiku.
+    default = models.index("claude-haiku-5-5") if is_real(dataset) else 0
+    model = st.selectbox("Recorded model", models, index=default, key=f"model::{dataset}")
     st.info("Replay mode: responses come from recorded cassettes. No API key, no cost, "
             "same answers every time.")
     st.text_input("Your name (recorded as the approver)", key="approver")
-    st.caption(f"Prompt version {PROMPT_VERSION}. Synthetic data only. Test mode only.")
+    st.caption(f"Prompt version {PROMPT_VERSION}. Test mode only: no money ever moves.")
 
 run_key = f"run::{dataset}::{model}"
 if run_key not in st.session_state:
@@ -79,6 +99,12 @@ if run_key not in st.session_state:
         st.error(f"No recording for {dataset} with {model}: {err}")
         st.stop()
 run = st.session_state[run_key]
+CURRENCY = run["ds"].orders[0].currency if run["ds"].orders else "INR"
+if is_real(dataset):
+    st.info("**Real data.** Orders and payments from Olist, a Brazilian marketplace "
+            "(CC BY-NC-SA 4.0), amounts in reais. Olist has no refunds or bank settlements, so "
+            "those checks are off. There is no answer key: the Evaluation tab shows a human "
+            "review instead of a score.")
 ledger, events = run["ledger"], run["events"]
 rows = list(zip(run["exceptions"], run["findings"], run["decisions"], strict=True))
 
@@ -101,7 +127,7 @@ with tab_over:
         "2. **Claude agent** investigates only the exceptions, with read-only tools, and returns "
         "a validated finding (category, evidence, proposed action).\n"
         "3. **Policy** (plain code) decides: only safe data fixes auto-apply; every money action "
-        "waits for a human; amounts over ₹10,000 need the amount typed back; suspicious or "
+        "waits for a human; amounts over 10,000 (in the data's currency) need the amount typed back; suspicious or "
         "low-confidence findings are blocked.\n"
         "4. **Ledger and audit log** record everything. No refund or payout API is ever called.")
     st.dataframe(pd.DataFrame(
@@ -113,7 +139,7 @@ with tab_inv:
     table = pd.DataFrame([{
         "ID": f.exception_id, "Key": e.key, "Category": f.category.value,
         "Confidence": f.confidence, "Proposed action": f.proposed_action.type.value,
-        "Amount": rupees(f.proposed_action.amount_paise), "Route": ROUTE_LABEL[d.route],
+        "Amount": money(f.proposed_action.amount_paise), "Route": ROUTE_LABEL[d.route],
         "Suspicious": "YES" if f.suspicious_content else "",
     } for e, f, d in rows])
     st.dataframe(table, hide_index=True, width="stretch")
@@ -127,7 +153,7 @@ with tab_inv:
     left, right = st.columns(2)
     with left:
         st.subheader("What the rules saw")
-        st.write(f"`{exc.kind}` **{exc.key}**, reference amount {rupees(exc.amount_paise)}")
+        st.write(f"`{exc.kind}` **{exc.key}**, reference amount {money(exc.amount_paise)}")
         for signal in exc.signals:
             st.code(signal, language=None)
         st.subheader("Agent finding")
@@ -161,12 +187,13 @@ with tab_queue:
     for entry in queued:
         with st.container(border=True):
             st.markdown(f"**{entry.exception_id}**: `{entry.action_type.value}`, payment "
-                        f"`{entry.payment_id}`, amount **{rupees(entry.amount_paise)}**")
+                        f"`{entry.payment_id}`, amount **{money(entry.amount_paise)}**")
             confirm = None
             if entry.double_confirm:
-                st.warning("Above ₹10,000: type the exact amount in paise to confirm "
+                st.warning(f"Above {money(config.LARGE_AMOUNT_PAISE)}: type the exact amount in "
+                           "minor units (paise or centavos) to confirm "
                            f"({entry.amount_paise}).")
-                typed = st.text_input("Confirm amount (paise)", key=f"confirm_{entry.exception_id}")
+                typed = st.text_input("Confirm amount (paise or centavos)", key=f"confirm_{entry.exception_id}")
                 confirm = int(typed) if typed.strip().isdigit() else None
             a, b, _ = st.columns([1, 1, 4])
             approve = a.button("Approve", key=f"approve_{entry.exception_id}", type="primary")
@@ -183,7 +210,7 @@ with tab_queue:
     st.subheader("Ledger")
     st.dataframe(pd.DataFrame([{
         "Exception": e.exception_id, "Action": e.action_type.value,
-        "Amount": rupees(e.amount_paise), "Status": e.status,
+        "Amount": money(e.amount_paise), "Status": e.status,
         "By": e.approved_by or "", "Large": "double confirm" if e.double_confirm else "",
     } for e in ledger.entries.values()]), hide_index=True, width="stretch")
 
@@ -203,7 +230,7 @@ with tab_audit:
 
 # ---- evaluation ---------------------------------------------------------------------
 with tab_eval:
-    report = REPORTS / "eval.md"
+    report = REPORTS / ("real_data.md" if is_real(dataset) else "eval.md")
     if report.exists():
         st.markdown(report.read_text(encoding="utf-8"))
     else:

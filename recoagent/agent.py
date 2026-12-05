@@ -84,12 +84,17 @@ def detect_injection(text: str) -> bool:
 
 def render_case(exc: ReconException) -> str:
     signals = "\n".join(f"- {s}" for s in exc.signals)
+    # Only non-rupee data gets a currency line, so rupee cases (and their recordings) are
+    # byte-for-byte unchanged.
+    currency = ("" if exc.currency == "INR" else
+                f"currency: {exc.currency} (amounts are integer minor units, like paise)\n")
     return (
         "Investigate this exception.\n"
         f"exception_id: {exc.exception_id}\n"
         f"kind: {exc.kind}\n"
         f"key: {exc.key}\n"
         f"reference_amount_paise: {exc.amount_paise}\n"
+        f"{currency}"
         f"related_payment_ids: {', '.join(exc.payment_ids) or 'none'}\n"
         "rule signals (observations by the matcher, not conclusions):\n"
         f"{signals}"

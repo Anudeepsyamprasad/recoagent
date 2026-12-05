@@ -4,10 +4,11 @@ An AI reconciliation agent for an Indian D2C merchant on Razorpay. Plain code cl
 majority of orders. A Claude tool-calling agent investigates only the exceptions. A policy layer
 decides what may happen next, and **nothing that moves money happens without a named human.**
 
-> Synthetic data, test mode only. The executor never calls a refund or payout API: approved
-> actions are written to a local ledger.
+> Synthetic data plus one real public dataset (Olist), test mode only. The executor never calls
+> a refund or payout API: approved actions are written to a local ledger.
 
 - **Live demo:** (https://asp-recoagent.streamlit.app/)
+- **Real-data demo (Olist, this branch):** https://asp-recoagent-realdata.streamlit.app/
 - **Demo video:** (https://youtu.be/4cxHWaAXdqk)
 
 ## The problem
@@ -83,6 +84,48 @@ generating it.** Models: `claude-sonnet-5-5` (default) and `claude-haiku-5-5`. F
 - **Latency was not measured.** The CI gate does not re-test the live model on each push.
 - Pricing figures come from public price pages and should be re-checked before relying on them.
 
+## Results on real data (Olist)
+
+To test beyond synthetic data, RecoAgent was run on **Olist**, a real, anonymised Brazilian
+marketplace dataset with separate orders and payments tables (about 99,000 orders, 2016 to 2018,
+CC BY-NC-SA 4.0). No real Indian order-and-payment data is public. Details of the raw data,
+the conversion and how results are judged: [`docs/REAL_DATA.md`](docs/REAL_DATA.md).
+
+| Rules on all 98,666 converted orders (no AI, free) | Count |
+|---|---:|
+| Closed by the rules | 97,897 (99.2%) |
+| Split payments closed correctly | 2,903 |
+| Cancelled orders where money was captured | 467 |
+| Amount paid differs from the order total | 284 |
+| Several payments that do not add up | 17 |
+| No payment at all | 1 |
+
+**What real data changed:** the original rule treated more than one captured payment as a
+duplicate. Real customers often pay with a card plus a voucher, so 2,903 orders would have been
+flagged wrongly. The rule now treats payments that add up to the order total as one split
+payment. Refund and settlement checks are skipped for this data, because Olist has neither.
+
+The agent then investigated a mixed sample of 50 real exceptions on `claude-haiku-5-5`
+($0.09 for the run). There is no answer key for real data, so I reviewed 20 findings by hand
+against a written rubric:
+
+| Agent on 50 real exceptions | Result |
+|---|---|
+| Amount differs (17) | 16 classified with the correct difference, 1 sent to a human |
+| No payment (1) | Classified correctly, proposed marking the order unpaid |
+| Cancelled but money captured (16), payments not adding up (16) | All sent to a human: no refund data, and no playbook category fits |
+| Human review of 20 findings | **19 right, 0 wrong, 1 unsure** |
+| Money actions applied automatically | **0** (17 wait for approval) |
+
+The one "unsure" (EXC-0020) is a reasoning slip the design absorbed: the agent appears to have
+misread a lookup, but it asked for a human instead of acting. One case ran out of its 6-step budget and was handed to
+a human automatically. Full report: [`reports/real_data.md`](reports/real_data.md).
+
+```bash
+python -m recoagent.cli match --data data/olist      # the 200-order sample in this repo
+python -m recoagent.cli run --data data/olist --model claude-haiku-5-5   # replay, free
+```
+
 ## Safety model
 
 | Rule (first match wins) | Outcome |
@@ -146,8 +189,9 @@ tests/        matcher, policy, ledger, eval, agent (with a ground-truth stand-in
 
 ## What I would do next
 
-- Test on real (anonymised) Razorpay test-mode data, and add exception types the prompt has
-  never seen to measure generalisation.
+- Run against Razorpay test mode, which has refunds and settlements that Olist lacks.
+- Add playbook categories for what real data showed: cancelled orders with captured money,
+  and instalment interest on card payments.
 - Model fees, tax and holds in settlements.
 - A webhook or n8n trigger, and a Razorpay test-mode adapter that records proposed refunds.
 - Measure latency and tune cost (prompt caching, cheaper model for easy categories).

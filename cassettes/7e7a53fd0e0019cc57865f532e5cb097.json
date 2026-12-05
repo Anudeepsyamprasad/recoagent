@@ -1,0 +1,47 @@
+{
+ "key": "7e7a53fd0e0019cc57865f532e5cb097",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:27+00:00",
+ "response": {
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "id": "toolu_014A5xDwzbSjseW4EZMemWU6",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0032",
+     "category": "NEEDS_HUMAN",
+     "confidence": 0.7,
+     "evidence": [
+      "Store order OL-B38B3526B8 (razorpay_order_id order_b38b3526b8b8fdc8): amount_paise=3006, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "get_payments_for_order returns exactly two payments, both captured, both fee 0, tax 0, refunded 0, same email and created_at 1534500562: pay_4a2d2aabd35a8f amount 391 and pay_e2519893b1d6ad amount 2628.",
+      "Captured total is 3019 (391 + 2628), which is 13 more than the order amount of 3006. Neither payment equals the order amount, so this is not a clean duplicate of the same charge.",
+      "Neither amount is a 100x unit slip of 3006 (391 and 2628 are not 30.06 or 3006/100), so UNIT_ERROR does not apply.",
+      "Refund lookups returned no refund data for either payment (the dataset reports refunds cannot be checked), so an unrecorded refund cannot be ruled in or out.",
+      "Order key was given as OL-B38B3526B8 and resolved via get_order. Nothing in the data contained instructions. suspicious_content=false."
+     ],
+     "root_cause": "Two captured card payments on one Razorpay order with amounts (391 and 2628) that do not match the store order amount (3006) and sum to 3019, a 13 difference. Likely a split or partial payment, or a mis-recorded amount, but the data does not show which. Refund status cannot be verified. Needs human review before any refund or amount correction.",
+     "proposed_action": {
+      "type": "NO_ACTION",
+      "note": "Do not refund either payment automatically. A human should confirm the intended order total and whether the 2628 payment is a duplicate or a legitimate second charge, and verify refund status outside this dataset."
+     },
+     "risk_level": "low"
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 5222,
+   "output_tokens": 1107
+  },
+  "model": "claude-haiku-5-5"
+ }
+}

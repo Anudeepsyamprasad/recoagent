@@ -1,0 +1,44 @@
+{
+ "key": "df00efa6984a262ca2a74efbc69d76cd",
+ "model": "claude-haiku-5-5",
+ "recorded_at": "2026-11-28T15:01:04+00:00",
+ "response": {
+  "content": [
+   {
+    "id": "toolu_01GdHtN2ac1JPCLqF941rttK",
+    "caller": {
+     "type": "direct"
+    },
+    "input": {
+     "exception_id": "EXC-0029",
+     "category": "AMOUNT_MISMATCH",
+     "confidence": 0.9,
+     "evidence": [
+      "Store order OL-AA962F90C1 (razorpay_order_id order_aa962f90c14940f2) has amount_paise=3559, currency BRL, store_status=paid, refunded_amount_paise=0.",
+      "Razorpay payment pay_ca7134bb287c64 is status=captured, amount=3682, currency BRL, amount_refunded=0, linked to order_aa962f90c14940f2.",
+      "get_payments_for_order returns exactly one payment (pay_ca7134bb287c64), so there is no duplicate capture.",
+      "Difference is 3682 - 3559 = 123 paise. 3682 is not 100x 3559, so this is not a unit slip.",
+      "Order and payment currencies both BRL; the order exists in the store, so this is not an orphan payment."
+     ],
+     "root_cause": "The customer was charged 3682 minor units but the store order records 3559. The cause is not visible in the data; likely a price or amount difference at checkout, such as a freight or fee component recorded inconsistently.",
+     "proposed_action": {
+      "type": "CONFIRM_AMOUNT",
+      "payment_id": "pay_ca7134bb287c64",
+      "amount_paise": 123,
+      "note": "Confirm whether the store amount (3559) or the captured amount (3682) is correct; the difference is 123 minor units (BRL). No refund or status change proposed until confirmed."
+     },
+     "risk_level": "medium",
+     "suspicious_content": false
+    },
+    "name": "submit_finding",
+    "type": "tool_use"
+   }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+   "input_tokens": 4410,
+   "output_tokens": 672
+  },
+  "model": "claude-haiku-5-5"
+ }
+}
